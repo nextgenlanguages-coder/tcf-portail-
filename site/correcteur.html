@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextGen Languages — Correction & Résultats TCF Canada</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2544">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#16325c; --navy3:#24497f;
+    --white:#fff; --bg:#f3f5f9; --gray:#e5e9f0; --gray2:#cfd6e1;
+    --text:#18212e; --muted:#667085;
+    --green:#16834a; --green-bg:#e7f6ee; --red:#c93636; --red-bg:#fdeceb;
+    --amber:#b7791f; --amber-bg:#fff6e0;
+    --radius:12px; --shadow:0 1px 2px rgba(11,31,58,.06),0 4px 16px rgba(11,31,58,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:15.5px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;height:62px}
+  .logo{width:36px;height:36px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+  .topbar .spacer{flex:1}
+  .topbar .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+  main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .card+.card{margin-top:16px}
+  h1{font-size:24px;margin:0 0 6px;color:var(--navy)}
+  h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
+  h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  .hidden{display:none!important}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--gray);color:var(--navy);text-decoration:none}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--navy2)}
+  .btn-outline{background:#fff;border-color:var(--gray2)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-danger{background:var(--red);color:#fff}
+  .input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--gray2);border-radius:9px;background:#fff;outline:none}
+  .input:focus,select:focus,textarea:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(36,73,127,.14)}
+  label.f{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+  .tabs{display:flex;gap:6px;margin-bottom:16px}
+  .tab{padding:11px 18px;border-radius:10px 10px 0 0;border:1px solid var(--gray);border-bottom:none;background:#e9edf3;cursor:pointer;font-weight:700;color:var(--muted)}
+  .tab.on{background:#fff;color:var(--navy);box-shadow:0 -2px 0 var(--navy) inset}
+  .notice{border-radius:10px;padding:12px 15px;margin:10px 0;font-size:14.5px}
+  .notice.info{background:#eaf1fb;color:#173a6a;border:1px solid #c8d9f0}
+  .notice.warn{background:var(--amber-bg);color:#6b4a0f;border:1px solid #f0dca4}
+  .notice.error{background:var(--red-bg);color:#7a1f1f;border:1px solid #f3c2c0}
+  .notice.ok{background:var(--green-bg);color:#0e5531;border:1px solid #b9e3cb}
+  .drop{border:2px dashed var(--gray2);border-radius:14px;padding:34px;text-align:center;background:#fafbfd;cursor:pointer;transition:all .15s}
+  .drop.over{border-color:var(--navy3);background:#eef3fb}
+  .drop .big{font-size:36px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{border:1px solid var(--gray);border-radius:12px;padding:14px;background:#fafbfd}
+  .kpi .t{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:26px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--gray);text-align:left;vertical-align:top}
+  th{background:#f5f7fb;color:var(--navy);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  td.c,th.c{text-align:center}
+  .ok-t{color:var(--green);font-weight:700} .ko-t{color:var(--red);font-weight:700} .na-t{color:var(--muted)}
+  .lvl{display:inline-block;padding:2px 8px;border-radius:99px;background:#eef3fb;color:var(--navy);font-weight:700;font-size:12px}
+  details{border:1px solid var(--gray);border-radius:10px;padding:0 14px;margin-top:12px;background:#fff}
+  details>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--navy)}
+  .eebox{white-space:pre-wrap;background:#fbfcfe;border:1px solid var(--gray);border-left:4px solid var(--navy3);border-radius:10px;padding:14px;font-size:15px;line-height:1.6}
+  .wc{font-weight:700;padding:3px 10px;border-radius:7px;font-size:13px}
+  .wc.ok{background:var(--green-bg);color:var(--green)} .wc.bad{background:var(--red-bg);color:var(--red)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .errlist{margin:8px 0 0;padding-left:20px;color:var(--red);font-weight:600}
+  .errlist li{margin:3px 0}
+  .warnlist{margin:8px 0 0;padding-left:20px;color:var(--amber)}
+  textarea.code{font-family:Consolas,"Courier New",monospace;font-size:13px;min-height:300px;white-space:pre}
+  .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+  .badge.ok{background:var(--green-bg);color:var(--green)} .badge.ko{background:var(--red-bg);color:var(--red)} .badge.new{background:var(--amber-bg);color:var(--amber)}
+  /* IA */
+  .ai-card{border:1px solid #c8d9f0;background:linear-gradient(180deg,#f4f8fe,#fff)}
+  .ai-status{margin-top:12px;display:grid;gap:6px}
+  .ai-line{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid var(--gray)}
+  .ai-line .st{margin-left:auto;font-weight:700}
+  .spin{width:14px;height:14px;border:2px solid var(--gray2);border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .ai-task{border:1px solid var(--gray);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+  .ai-note{font-size:22px;font-weight:800;color:var(--navy)}
+  .ai-crit td{font-size:13.5px}
+  .ai-err td{font-size:13px}
+  .ai-err .x{color:var(--red);text-decoration:line-through}
+  .ai-err .ok{color:var(--green);font-weight:600}
+  .ai-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#eaf1fb;color:#173a6a;font-size:11.5px;font-weight:700}
+  ul.tight{margin:4px 0;padding-left:18px} ul.tight li{margin:2px 0}
+  /* Boîte de réception */
+  .st-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+  .st-wait{background:#eef3fb;color:var(--navy)} .st-run{background:var(--amber-bg);color:var(--amber)}
+  .st-ok{background:var(--green-bg);color:var(--green)} .st-err{background:var(--red-bg);color:var(--red)} .st-val{background:var(--navy);color:#fff}
+  #inboxList table td{white-space:nowrap} #inboxList tr.row-link{cursor:pointer} #inboxList tr.row-link:hover td{background:#f5f8fd}
+  .srvbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #c8d9f0;background:#f4f8fe;border-radius:12px;padding:12px 16px;margin-top:16px}
+  /* PIN */
+  #lock{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy),var(--navy3));display:grid;place-items:center;z-index:200;padding:20px}
+  #lock .box{background:#fff;border-radius:16px;padding:30px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  #lock input{text-align:center;font-size:26px;letter-spacing:.4em;margin:14px 0}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;z-index:300;font-size:14.5px}
+
+  /* ===== Bulletin ===== */
+  #bulletin,.bulletin{background:#fff;border:1px solid var(--gray);border-radius:12px;padding:28px 32px;color:#111;font-size:13px}
+  .b-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:14px}
+  .b-school{display:flex;gap:12px;align-items:center}
+  .b-school .logo{background:var(--navy);color:#fff;width:44px;height:44px;font-size:17px}
+  .b-title{font-size:19px;font-weight:800;color:var(--navy);margin:0}
+  .b-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:14px}
+  .b-meta b{color:var(--navy)}
+  .b-table th{background:var(--navy);color:#fff;font-size:11.5px}
+  .b-table td{font-size:13px;padding:7px 9px}
+  .b-table tr.total td{font-weight:800;background:#eef3fb}
+  .b-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin:4px 0 10px}
+  .b-grid span{font-size:9.5px;text-align:center;border:1px solid #d7dde6;border-radius:3px;padding:2px 0;line-height:1.2}
+  .b-grid span.ok{background:#e7f6ee;color:#0e5531}
+  .b-grid span.ko{background:#fdeceb;color:#7a1f1f}
+  .b-sec{font-weight:800;color:var(--navy);margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  .b-comment{border:1px solid #d7dde6;border-radius:8px;padding:10px;min-height:60px;white-space:pre-wrap}
+  .b-sign{display:flex;justify-content:space-between;margin-top:22px;gap:30px}
+  .b-sign div{flex:1;border-top:1px solid #999;padding-top:6px;font-size:12px;color:#444}
+  .b-foot{margin-top:14px;font-size:10.5px;color:#666;border-top:1px solid #e1e5eb;padding-top:8px}
+
+  @media screen and (max-width:860px){ .kpis,.grid2,.grid3{grid-template-columns:1fr 1fr} .b-meta{grid-template-columns:1fr} }
+
+  #printArea{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    html,body{background:#fff!important;font-size:12px}
+    body>*:not(#printArea){display:none!important}
+    #printArea{display:block!important}
+    #printArea .bulletin{border:none;border-radius:0;padding:0;margin:0}
+    .b-table tr,.b-grid,.b-comment,.b-sign{page-break-inside:avoid;break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  /* ====== Refonte « Studio Clair & Minimaliste » (surcharge) ====== */
+  :root{
+    --navy:#0F2544; --navy2:#1A3560; --navy3:#2B4D80;
+    --bg:#F4F6FA; --gray:#E6EAF1; --gray2:#CCD4E0; --text:#0F1B2D; --muted:#5B6678;
+    --green:#0F766E; --green-bg:#E6F6F3; --red:#C2362F; --red-bg:#FDEDEC; --amber:#B45309; --amber-bg:#FEF4E2;
+    --radius:18px; --shadow:0 1px 2px rgba(15,37,68,.04),0 8px 28px rgba(15,37,68,.07);
+    --glass:rgba(255,255,255,.74); --glass-border:rgba(15,37,68,.08); --ease:cubic-bezier(.22,.8,.26,1);
+    --co:#0EA5E9; --ce:#6366F1; --ee:#0F766E; --eo:#F59E0B;
+  }
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(700px 420px at 6% 0%,rgba(14,165,233,.09),transparent 70%),radial-gradient(620px 420px at 98% 8%,rgba(99,102,241,.09),transparent 70%),
+               radial-gradient(760px 520px at 70% 104%,rgba(15,118,110,.07),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(245,158,11,.06),transparent 70%)}
+  :focus-visible{outline:3px solid var(--navy3);outline-offset:2px;border-radius:8px}
+  .ico{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+  .topbar{position:sticky;top:12px;margin:12px 12px 0;border-radius:18px;height:66px;background:rgba(255,255,255,.86);color:var(--muted);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--glass-border);box-shadow:var(--shadow);padding:0 18px}
+  .topbar img{height:48px;width:auto;display:block}
+  .topbar .sep{width:1px;height:28px;background:var(--gray2)}
+  .topbar strong{color:var(--navy)}
+  .topbar .btn{background:var(--navy);color:#fff;border-color:var(--navy)}
+  main{padding-top:22px}
+  .card{background:var(--glass);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.7);outline:1px solid var(--glass-border);outline-offset:-1px;border-radius:var(--radius);padding:26px}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.02em} h2{font-weight:700;letter-spacing:-.01em}
+  .btn{min-height:44px;border-radius:12px;transition:background .2s var(--ease),transform .15s var(--ease),box-shadow .2s var(--ease),border-color .2s}
+  .btn:hover:not(:disabled){transform:translateY(-1px)}
+  .btn:active:not(:disabled){transform:scale(.98)}
+  .btn-primary{box-shadow:0 6px 16px rgba(15,37,68,.2)}
+  .btn-outline{background:rgba(255,255,255,.88)}
+  .btn-outline:hover:not(:disabled){border-color:var(--navy3)}
+  .input,select,textarea{border-radius:12px;background:rgba(255,255,255,.92);min-height:44px}
+  .tabs{gap:8px;background:rgba(255,255,255,.6);padding:6px;border-radius:14px;border:1px solid var(--glass-border);display:inline-flex;backdrop-filter:blur(10px)}
+  .tab{border:0;border-radius:10px;background:transparent;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+  .tab.on{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(15,37,68,.2)}
+  .notice{border-radius:14px}
+  .drop{border-radius:16px;background:rgba(255,255,255,.6);transition:all .2s var(--ease)}
+  .drop .big{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;margin:0 auto 10px;background:linear-gradient(135deg,#818CF8,#4F46E5);color:#fff;box-shadow:0 8px 18px rgba(99,102,241,.3)}
+  .drop .big .ico{width:26px;height:26px}
+  .kpi{border-radius:16px;background:rgba(255,255,255,.88);position:relative;overflow:hidden;padding:16px 16px 14px}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,var(--navy))}
+  .kpi:nth-child(1){--k:var(--co)} .kpi:nth-child(2){--k:var(--ce)} .kpi:nth-child(3){--k:var(--ee)} .kpi:nth-child(4){--k:var(--eo)}
+  table{background:rgba(255,255,255,.7);border-radius:12px;overflow:hidden}
+  th{background:rgba(238,242,248,.9)}
+  details{border-radius:12px;background:rgba(255,255,255,.85)}
+  .eebox{border-radius:12px;background:#fff}
+  .ai-card{background:linear-gradient(180deg,rgba(238,240,255,.85),rgba(255,255,255,.75))}
+  .srvbar{border-radius:16px;background:rgba(234,240,248,.85);backdrop-filter:blur(10px)}
+  #lock{background:radial-gradient(800px 500px at 20% 10%,rgba(14,165,233,.18),transparent 70%),radial-gradient(700px 500px at 90% 90%,rgba(99,102,241,.18),transparent 70%),#F4F6FA}
+  #lock .box{background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:22px;box-shadow:0 24px 60px rgba(15,37,68,.16)}
+  #lock .box img{height:64px;width:auto;margin:0 auto 14px;display:block}
+  #lock input{border-radius:14px}
+  .toast{border-radius:12px;box-shadow:0 18px 50px rgba(15,37,68,.25)}
+  .b-logo{height:54px;width:auto;display:block}
+  #bulletin,.bulletin{background:#fff;backdrop-filter:none}
+  .st-badge{border-radius:99px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <form class="box" id="pinForm">
+    <img src="logo.png" alt="NextGen Languages" width="128" height="64">
+    <h2 style="margin:0">Espace enseignant</h2>
+    <p class="muted small" style="margin:4px 0 0">NextGen Languages — Correction TCF Canada</p>
+    <input id="pinInput" class="input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" aria-label="Code PIN">
+    <div id="pinErr" class="small" style="color:var(--red);min-height:1.2em"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Accéder</button>
+  </form>
+</div>
+
+<header class="topbar">
+  <img src="logo.png" alt="NextGen Languages" width="96" height="48">
+  <span class="sep" aria-hidden="true"></span>
+  <div><strong>Espace enseignant</strong> · Correction &amp; Résultats</div>
+  <span class="spacer"></span>
+  <a class="btn btn-outline" href="index.html" target="_blank" rel="noopener" style="background:rgba(255,255,255,.9);color:var(--navy);border-color:var(--gray2)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Portail candidat</a>
+  <button class="btn" id="logoutBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Verrouiller</button>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="t1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> Correction &amp; Résultats</button>
+    <button class="tab" data-tab="t2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg> Gestion des Tests</button>
+  </div>
+
+  <!-- ================= ONGLET 1 ================= -->
+  <section id="t1">
+    <div class="card" id="inboxCard">
+      <div class="row">
+        <h1 style="margin:0;display:flex;align-items:center;gap:10px"><svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Copies reçues</h1>
+        <span class="spacer"></span>
+        <input id="inboxSearch" class="input" placeholder="Rechercher un candidat ou un test" style="max-width:260px">
+        <button class="btn btn-outline" id="inboxRefresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg> Actualiser</button>
+      </div>
+      <p class="muted small" style="margin:6px 0 0">Les copies arrivent ici automatiquement dès qu'un candidat termine son examen. La CO et la CE sont corrigées immédiatement, l'EE et l'EO par l'IA en quelques minutes.</p>
+      <div id="inboxMsg"></div>
+      <div id="inboxList" style="margin-top:10px;overflow-x:auto"></div>
+    </div>
+
+    <div class="card" id="loadCard">
+      <h2>Corriger une copie reçue par fichier (secours)</h2>
+      <p class="muted">Si un candidat vous a envoyé son fichier <code>.json</code> par email, déposez-le ici. La grille de corrigé correspondant à son <code>testId</code> est chargée automatiquement.</p>
+      <div class="drop" id="drop" tabindex="0">
+        <div class="big"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></div>
+        <div><b>Glissez-déposez la copie ici</b> ou cliquez pour choisir un fichier</div>
+        <div class="small muted">Format : copie_TCF_XX_Nom_date.json</div>
+        <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-outline" id="demoBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Charger une copie de démonstration</button>
+        <button class="btn btn-outline" id="pasteToggle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Coller le contenu JSON</button>
+      </div>
+      <div id="pasteBox" class="hidden" style="margin-top:12px">
+        <textarea id="pasteArea" class="code" style="min-height:140px" placeholder='{ "testId": "TCF_01", ... }'></textarea>
+        <button class="btn btn-primary" id="pasteLoad" style="margin-top:8px">Charger ce JSON</button>
+      </div>
+      <div id="loadMsg"></div>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <!-- ================= ONGLET 2 ================= -->
+  <section id="t2" class="hidden">
+    <div class="card">
+      <h1>Gestion des tests</h1>
+      <p class="muted">Ajoutez un nouveau test, vérifiez-le avec <b>« Valider sans bug »</b>, puis téléchargez le nouveau <code>tests_db.js</code> et remplacez l'ancien fichier sur Netlify. Les tests existants sont toujours conservés.</p>
+      <h3 style="margin-top:16px">Tests actuellement disponibles</h3>
+      <div id="dbList"></div>
+    </div>
+
+    <div class="card">
+      <h2>1. Préparer le nouveau test</h2>
+      <div class="grid3">
+        <div><label class="f" for="nId">testId</label><input id="nId" class="input" placeholder="TCF_02"></div>
+        <div><label class="f" for="nTitle">Titre</label><input id="nTitle" class="input" placeholder="TCF Canada 5"></div>
+        <div><label class="f" for="nDate">Date</label><input id="nDate" type="date" class="input"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-outline" id="tplEmpty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Générer un modèle vide (39 CO · 39 CE · 3 EE · 3 EO)</button>
+        <button class="btn btn-outline" id="tplCopy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Partir d'une copie de TCF_01</button>
+      </div>
+      <p class="small muted">Astuce : générez le modèle, copiez-le dans un éditeur (ou demandez à un assistant IA de le remplir), puis collez le JSON complet ci-dessous. Vous pouvez aussi coller un tableau de plusieurs tests <code>[ {...}, {...} ]</code>.</p>
+      <label class="f" for="jsonArea" style="margin-top:10px">JSON du test</label>
+      <textarea id="jsonArea" class="code" spellcheck="false" placeholder='{ "testId": "TCF_02", "title": "...", "date": "...", "co": [...], "ce": [...], "ee": [...], "eo": [...] }'></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="validateBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Valider sans bug</button>
+        <button class="btn btn-green" id="addBtn" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Ajouter à la base</button>
+        <span class="spacer"></span>
+        <button class="btn btn-outline" id="formatBtn">Mettre en forme le JSON</button>
+      </div>
+      <div id="valReport"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Publier</h2>
+      <div id="pendingList"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="dlDbBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger le nouveau tests_db.js</button>
+      </div>
+      <p class="small muted">Sur Netlify : remplacez <code>tests_db.js</code> par le fichier téléchargé (même nom, même dossier que <code>index.html</code>), puis redéployez. Videz le cache du navigateur (Ctrl+F5) pour voir le nouveau test.</p>
+    </div>
+  </section>
+</main>
+
+<div id="printArea"></div>
+<script src="tests_db.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ================== CONFIGURATION — modifiez ici ================== */
+  var TEACHER_PIN = "2026";                          // Code PIN enseignant
+  var SCHOOL_NAME = "NextGen Languages";
+  var SCHOOL_CITY = "Constantine";
+  var SCHOOL_EMAIL = "nextgenlanguages@gmail.com";
+  var AI_ENDPOINT = "/api/corriger-ia";              // Fonction Netlify (correction par l'IA)
+  var RESULTS_ENDPOINT = "/api/resultats";           // Copies reçues automatiquement
+  /* ================================================================= */
+
+  // Barème TCF Canada : points par niveau de question (total 699 avec la répartition 4/6/9/10/6/4)
+  var POINTS = { A1: 3, A2: 9, B1: 15, B2: 21, C1: 26, C2: 33 };
+  var LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  // Correspondance NCLC (TCF Canada) — bornes basses des scores /699
+  var NCLC_CO = [[549, "10+"], [523, "9"], [503, "8"], [458, "7"], [398, "6"], [369, "5"], [331, "4"]];
+  var NCLC_CE = [[549, "10+"], [524, "9"], [499, "8"], [453, "7"], [406, "6"], [375, "5"], [342, "4"]];
+  // Expression /20 → NCLC
+  var NCLC_EXP = [[16, "10+"], [14, "9"], [12, "8"], [10, "7"], [7, "6"], [6, "5"], [4, "4"]];
+  // Expression /20 → CECRL (bandes) puis estimation /699
+  var EXP_BANDS = [[1, 3, "A1", 100], [4, 5, "A2", 200], [6, 9, "B1", 300], [10, 13, "B2", 400], [14, 15, "C1", 500], [16, 20, "C2", 600]];
+
+  /* ================== OUTILS ================== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function countWords(t) {
+    if (!t) return 0;
+    var p = String(t).trim().split(/\s+/), n = 0;
+    for (var i = 0; i < p.length; i++) if (/[0-9A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(p[i])) n++;
+    return n;
+  }
+  function toast(m, ms) {
+    var d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 2800);
+  }
+  function fmtDate(iso) {
+    try { if (!iso) return "—"; var d = new Date(iso); if (isNaN(d)) return esc(iso); return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return String(iso); }
+  }
+  function download(text, filename, type) {
+    try {
+      var blob = new Blob([text], { type: type || "application/octet-stream" });
+      var url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    } catch (e) { alert("Téléchargement impossible : " + e.message); }
+  }
+  function cefrFrom699(s) {
+    if (s >= 600) return "C2"; if (s >= 500) return "C1"; if (s >= 400) return "B2";
+    if (s >= 300) return "B1"; if (s >= 200) return "A2"; if (s >= 100) return "A1"; return "< A1";
+  }
+  function nclcFrom(table, s) { for (var i = 0; i < table.length; i++) if (s >= table[i][0]) return table[i][1]; return "< 4"; }
+  function expInfo(note) {
+    if (note === "" || note == null || isNaN(note)) return null;
+    note = Number(note);
+    if (note <= 0) return { note: 0, s699: 0, cefr: "< A1", nclc: "< 4" };
+    for (var i = 0; i < EXP_BANDS.length; i++) {
+      var b = EXP_BANDS[i];
+      if (note >= b[0] && note <= b[1]) {
+        var s = b[1] > b[0] ? Math.round(b[3] + (note - b[0]) / (b[1] - b[0]) * 99) : b[3];
+        return { note: note, s699: s, cefr: b[2], nclc: nclcFrom(NCLC_EXP, note) };
+      }
+    }
+    return null;
+  }
+  function nclcNum(v) { if (v === "10+") return 10; var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+
+  /* ================== BASE ================== */
+  var DB = [];
+  var dbError = null;
+  try {
+    if (!Array.isArray(window.TCF_TESTS_DB)) throw new Error("tests_db.js introuvable ou mal formé (window.TCF_TESTS_DB absent). Vérifiez qu'il est dans le même dossier que correcteur.html.");
+    DB = window.TCF_TESTS_DB.filter(function (t) { return t && typeof t === "object"; });
+  } catch (e) { dbError = e.message; }
+  function findTest(id) { for (var i = 0; i < DB.length; i++) if (DB[i].testId === id) return DB[i]; return null; }
+
+  /* ================== VERROU PIN ================== */
+  var lock = $("#lock");
+  function unlock() {
+    lock.classList.add("hidden"); try { sessionStorage.setItem("ngl_teacher_ok", "1"); } catch (e) { }
+    setTimeout(function () { try { loadInbox(false); } catch (e) { } }, 0);
+  }
+  try { if (sessionStorage.getItem("ngl_teacher_ok") === "1") unlock(); } catch (e) { }
+  if (!lock.classList.contains("hidden")) setTimeout(function () { $("#pinInput").focus(); }, 50);
+  $("#pinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("#pinInput").value.trim() === String(TEACHER_PIN)) {
+      $("#pinErr").textContent = "";
+      try { sessionStorage.setItem("ngl_teacher_pin", $("#pinInput").value.trim()); } catch (e2) { }
+      unlock();
+    }
+    else { $("#pinErr").textContent = "Code incorrect."; $("#pinInput").value = ""; $("#pinInput").focus(); }
+  });
+  $("#logoutBtn").addEventListener("click", function () {
+    try { sessionStorage.removeItem("ngl_teacher_ok"); } catch (e) { }
+    location.reload();
+  });
+
+  /* ================== ONGLETS ================== */
+  $all(".tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $all(".tab").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("#t1").classList.toggle("hidden", b.getAttribute("data-tab") !== "t1");
+      $("#t2").classList.toggle("hidden", b.getAttribute("data-tab") !== "t2");
+      if (b.getAttribute("data-tab") === "t2") renderDbList();
+    });
+  });
+
+  /* =================================================================
+   *  ONGLET 1 — CORRECTION
+   * ================================================================= */
+  var CUR = null; // { copy, test, co, ce, server }
+  var pendingServer = null;
+  var loadMsg = $("#loadMsg");
+  function msg(type, html) { loadMsg.innerHTML = '<div class="notice ' + type + '">' + html + '</div>'; }
+
+  if (dbError) msg("error", esc(dbError));
+
+  var drop = $("#drop"), fileInput = $("#fileInput");
+  drop.addEventListener("click", function () { fileInput.click(); });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile(f); else msg("error", "Aucun fichier détecté.");
+  });
+  fileInput.addEventListener("change", function () { if (fileInput.files[0]) readFile(fileInput.files[0]); fileInput.value = ""; });
+  // Évite que le navigateur ouvre le fichier si on le lâche à côté de la zone
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  $("#pasteToggle").addEventListener("click", function () { $("#pasteBox").classList.toggle("hidden"); });
+  $("#pasteLoad").addEventListener("click", function () { loadCopyText($("#pasteArea").value, "contenu collé"); });
+  $("#demoBtn").addEventListener("click", function () {
+    try { pendingServer = null; var c = makeDemoCopy(); if (c) loadCopyObject(c, "copie de démonstration"); }
+    catch (e) { msg("error", "Impossible de créer la copie de démonstration : " + esc(e.message)); }
+  });
+
+  function readFile(f) {
+    try {
+      if (!/\.json$/i.test(f.name) && f.type !== "application/json") { msg("error", "Le fichier « " + esc(f.name) + " » n'est pas un fichier .json."); return; }
+      if (f.size > 5 * 1024 * 1024) { msg("error", "Fichier trop volumineux (max 5 Mo)."); return; }
+      var r = new FileReader();
+      r.onload = function () { loadCopyText(String(r.result || ""), f.name); };
+      r.onerror = function () { msg("error", "Lecture du fichier impossible."); };
+      r.readAsText(f, "utf-8");
+    } catch (e) { msg("error", "Erreur de lecture : " + esc(e.message)); }
+  }
+  function loadCopyText(text, source) {
+    pendingServer = null;
+    var obj;
+    try { obj = JSON.parse(String(text).replace(/^\uFEFF/, "")); }
+    catch (e) { msg("error", "<b>Fichier illisible</b> (" + esc(source) + ") : ce n'est pas un JSON valide.<br><span class='small'>" + esc(e.message) + "</span>"); return; }
+    loadCopyObject(obj, source);
+  }
+  function normalizeAnswers(a) {
+    // Accepte un tableau [{id, answer}] ou un objet {id: "A"}
+    var map = {};
+    if (Array.isArray(a)) a.forEach(function (x) { if (x && x.id != null) map[String(x.id)] = x.answer ? String(x.answer).toUpperCase() : null; });
+    else if (a && typeof a === "object") Object.keys(a).forEach(function (k) { map[String(k)] = a[k] ? String(a[k]).toUpperCase() : null; });
+    return map;
+  }
+  function loadCopyObject(copy, source) {
+    try {
+      if (!copy || typeof copy !== "object" || Array.isArray(copy)) throw new Error("Le contenu ne correspond pas à une copie de candidat.");
+      if (!copy.testId) throw new Error("Cette copie ne contient pas de « testId ». Elle a peut-être été modifiée ou ne provient pas du portail candidat.");
+      if (copy.testId && Array.isArray(copy.co) && Array.isArray(copy.ce) && !copy.answers) throw new Error("Ce fichier semble être un TEST (sujet), pas une copie de candidat. Utilisez l'onglet « Gestion des Tests ».");
+      var t = findTest(copy.testId);
+      if (!t) {
+        $("#results").innerHTML = "";
+        msg("error", "<b>Test « " + esc(copy.testId) + " » introuvable</b> dans tests_db.js.<br>Tests disponibles : " +
+          (DB.map(function (x) { return "<code>" + esc(x.testId) + "</code>"; }).join(", ") || "aucun") +
+          ".<br>Ajoutez ce test via l'onglet « Gestion des Tests », publiez le nouveau tests_db.js, puis rechargez cette page.");
+        return;
+      }
+      copy.candidate = copy.candidate || {};
+      copy.answers = copy.answers || {};
+      var co = grade(t.co || [], normalizeAnswers(copy.answers.co));
+      var ce = grade(t.ce || [], normalizeAnswers(copy.answers.ce));
+      CUR = { copy: copy, test: t, co: co, ce: ce, server: pendingServer };
+      pendingServer = null;
+      msg("ok", "✓ Copie chargée (" + esc(source) + ") — corrigé <b>" + esc(t.testId) + "</b> appliqué automatiquement.");
+      renderResults();
+    } catch (e) {
+      console.error(e);
+      $("#results").innerHTML = "";
+      msg("error", "<b>Copie invalide :</b> " + esc(e.message));
+    }
+  }
+
+  function grade(questions, ansMap) {
+    var correct = 0, earned = 0, max = 0, answered = 0;
+    var rows = questions.map(function (q, i) {
+      var pts = POINTS[q.level] || 0; max += pts;
+      var given = ansMap[String(q.id)] || null;
+      if (given) answered++;
+      var ok = !!given && given === q.correctAnswer;
+      if (ok) { correct++; earned += pts; }
+      return { n: i + 1, q: q, given: given, ok: ok, pts: ok ? pts : 0, max: pts };
+    });
+    var s699 = max ? Math.round(earned / max * 699) : 0;
+    return { rows: rows, correct: correct, total: questions.length, answered: answered, earned: earned, max: max, s699: s699, cefr: cefrFrom699(s699) };
+  }
+
+  function detailTable(g, kind) {
+    return '<table><thead><tr><th class="c">N°</th><th class="c">Niveau</th><th>Question</th><th class="c">Réponse</th><th class="c">Corrigé</th><th class="c">Résultat</th><th class="c">Points</th></tr></thead><tbody>' +
+      g.rows.map(function (r) {
+        var res = !r.given ? '<span class="na-t">—</span>' : r.ok ? '<span class="ok-t">✓</span>' : '<span class="ko-t">✗</span>';
+        var opt = r.q.options || {};
+        var qtxt = esc(r.q.question || "") + '<div class="small muted">✔ ' + esc(r.q.correctAnswer) + '. ' + esc(opt[r.q.correctAnswer] || "") +
+          (r.given && !r.ok ? '<br>✘ ' + esc(r.given) + '. ' + esc(opt[r.given] || "") : '') + '</div>';
+        return '<tr><td class="c">' + r.n + '</td><td class="c"><span class="lvl">' + esc(r.q.level) + '</span></td><td>' + qtxt + '</td><td class="c">' +
+          (r.given ? esc(r.given) : '<span class="na-t">—</span>') + '</td><td class="c"><b>' + esc(r.q.correctAnswer) + '</b></td><td class="c">' + res +
+          '</td><td class="c">' + r.pts + ' / ' + r.max + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+  function levelBreakdown(g) {
+    return LEVELS.map(function (L) {
+      var rs = g.rows.filter(function (r) { return r.q.level === L; });
+      if (!rs.length) return "";
+      var ok = rs.filter(function (r) { return r.ok; }).length;
+      return '<span class="lvl" style="margin-right:6px">' + L + ' : ' + ok + '/' + rs.length + '</span>';
+    }).join("");
+  }
+  function noteSelect(id) {
+    var o = '<option value="">— non noté —</option>';
+    for (var i = 0; i <= 20; i++) { var inf = expInfo(i); o += '<option value="' + i + '">' + i + ' / 20' + (inf ? ' · ' + inf.cefr + ' · NCLC ' + inf.nclc : '') + '</option>'; }
+    return '<select id="' + id + '">' + o + '</select>';
+  }
+
+  function renderResults() {
+    var c = CUR.copy, t = CUR.test, co = CUR.co, ce = CUR.ce;
+    var ee = (Array.isArray(c.expressionEcrite) ? c.expressionEcrite : []);
+    var eo = (Array.isArray(c.expressionOrale) ? c.expressionOrale : []);
+    var eeHTML = (t.ee || []).map(function (task, k) {
+      var sub = ee.filter(function (x) { return String(x.id) === String(task.id); })[0] || ee[k] || {};
+      var text = sub.text || "";
+      var n = countWords(text);
+      var inRange = n >= task.minWords && n <= task.maxWords;
+      return '<div style="margin-top:14px"><div class="row"><h3 style="margin:0">' + esc(task.title) + '</h3><span class="spacer"></span>' +
+        '<span class="wc ' + (inRange ? 'ok' : 'bad') + '">' + n + ' mots (attendu ' + task.minWords + '–' + task.maxWords + ')</span></div>' +
+        '<p class="small muted" style="margin:4px 0 8px">' + esc(task.prompt) + '</p>' +
+        '<div class="eebox">' + (text ? esc(text) : '<span class="na-t">(aucun texte rédigé)</span>') + '</div></div>';
+    }).join("");
+    var eoHTML = '<table><thead><tr><th>Tâche</th><th class="c">Réalisée</th><th class="c">Enregistrement</th><th class="c">Transcription</th></tr></thead><tbody>' +
+      (t.eo || []).map(function (task, k) {
+        var sub = eo.filter(function (x) { return String(x.id) === String(task.id); })[0] || eo[k] || {};
+        return '<tr><td>' + esc(task.title) + '</td><td class="c">' + (sub.completed ? '<span class="ok-t">Oui</span>' : '<span class="na-t">Non</span>') +
+          '</td><td class="c">' + (sub.recorded ? 'Oui — demander le fichier audio au candidat' : '<span class="na-t">Non</span>') +
+          '</td><td class="c">' + (sub.transcript ? countWords(sub.transcript) + ' mots' : '<span class="na-t">Aucune</span>') + '</td></tr>' +
+          (sub.transcript ? '<tr><td colspan="4"><details style="margin:0"><summary>Voir la transcription automatique</summary><div class="eebox" style="margin-bottom:10px">' + esc(sub.transcript) + '</div></details></td></tr>' : '');
+      }).join("") + '</tbody></table>';
+
+    $("#results").innerHTML =
+      '<div class="card">' +
+        '<div class="row"><div><h1 style="margin:0">' + esc(c.candidate.name || "Candidat") + '</h1>' +
+        '<div class="muted small">' + esc(c.candidate.email || "") + ' · ' + esc(c.candidate.phone || "") + '</div></div><span class="spacer"></span>' +
+        '<div class="small" style="text-align:right">Test : <b>' + esc(t.testId) + '</b> — ' + esc(t.title || "") + '<br>Rendu le ' + fmtDate(c.submittedAt) + '</div></div>' +
+      '</div>' +
+
+      (CUR.server ? '<div class="srvbar"><b style="display:inline-flex;gap:8px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg> Copie reçue automatiquement</b><span class="small muted">le ' + fmtDate(CUR.server.receivedAt) + '</span><span id="srvAi"></span><span class="spacer"></span>' +
+        '<span class="small muted" id="srvSaved"></span><button class="btn btn-outline" id="srvSave"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Enregistrer</button><button class="btn btn-green" id="srvValidate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Valider le résultat final</button></div>' : '') +
+      '<div class="card"><h2>Synthèse</h2><div class="kpis" id="kpis"></div>' +
+        '<p class="small muted" style="margin-bottom:0">CO/CE : score /699 estimé selon le barème pondéré du TCF Canada (A1 = 3 pts … C2 = 33 pts). EE/EO : note /20 attribuée par l\'enseignant, convertie en CECRL, NCLC et estimation /699.</p></div>' +
+
+      '<div class="card"><h2>Compréhension Orale — ' + co.correct + ' / ' + co.total + '</h2><div>' + levelBreakdown(co) + '</div>' +
+        '<details><summary>Détail question par question</summary>' + detailTable(co, "co") + '</details></div>' +
+
+      '<div class="card"><h2>Compréhension Écrite — ' + ce.correct + ' / ' + ce.total + '</h2><div>' + levelBreakdown(ce) + '</div>' +
+        '<details><summary>Détail question par question</summary>' + detailTable(ce, "ce") + '</details></div>' +
+
+      '<div class="card"><h2>Expression Écrite</h2>' + eeHTML + '</div>' +
+      '<div class="card"><h2>Expression Orale</h2>' + eoHTML + '</div>' +
+
+      '<div class="card ai-card"><div class="row"><h2 style="margin:0;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg> Correction par l\'IA</h2><span class="spacer"></span>' +
+        '<button class="btn btn-primary" id="aiAll">Corriger tout par l\'IA (EE + EO)</button>' +
+        '<button class="btn btn-outline" id="aiEE">EE seulement</button><button class="btn btn-outline" id="aiEO">EO seulement</button></div>' +
+        '<p class="small muted" style="margin:8px 0 0">L\'IA note chaque tâche selon 4 critères du TCF Canada (réalisation, cohérence, lexique, grammaire — 5 points chacun), relève les erreurs et propose une note /20. ' +
+        'Les notes EE et EO sont ensuite remplies automatiquement : vous pouvez toujours les modifier. L\'oral est noté à partir de la transcription automatique (la prononciation n\'est pas évaluée).</p>' +
+        '<div id="aiStatus" class="ai-status"></div><div id="aiOut"></div></div>' +
+
+      '<div class="card"><h2>Évaluation de l\'enseignant</h2>' +
+        '<div class="grid2">' +
+          '<div><label class="f" for="noteEE">Note Expression Écrite (/20) <span id="tagEE"></span></label>' + noteSelect("noteEE") + '</div>' +
+          '<div><label class="f" for="noteEO">Note Expression Orale (/20) <span id="tagEO"></span></label>' + noteSelect("noteEO") + '</div>' +
+        '</div>' +
+        '<div class="grid2" style="margin-top:12px">' +
+          '<div><label class="f" for="examiner">Nom de l\'enseignant / correcteur</label><input id="examiner" class="input" placeholder="Ex. : M. Bouzid"></div>' +
+          '<div><label class="f" for="corrDate">Date de correction</label><input id="corrDate" type="date" class="input" value="' + new Date().toISOString().slice(0, 10) + '"></div>' +
+        '</div>' +
+        '<label class="f" for="comment" style="margin-top:12px">Commentaires et conseils</label>' +
+        '<textarea id="comment" rows="5" placeholder="Points forts, axes d\'amélioration, conseils de préparation…"></textarea>' +
+      '</div>' +
+
+      '<div class="card"><div class="row"><h2 style="margin:0">Bulletin</h2><span class="spacer"></span>' +
+        '<button class="btn btn-outline" id="exportRes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Exporter les résultats (.json)</button>' +
+        '<button class="btn btn-primary" id="printBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimer / Télécharger le Bulletin Officiel (PDF)</button></div>' +
+        '<p class="small muted">Dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF » comme imprimante pour obtenir le fichier.</p>' +
+        '<div id="bulletin"></div></div>';
+
+    CUR.ai = { ee: {}, eo: {} };
+    if (CUR.server) hydrateFromServer();
+    $("#aiAll").addEventListener("click", function () { runAI(["ee", "eo"]); });
+    $("#aiEE").addEventListener("click", function () { runAI(["ee"]); });
+    $("#aiEO").addEventListener("click", function () { runAI(["eo"]); });
+    ["noteEE", "noteEO"].forEach(function (id) {
+      $("#" + id).addEventListener("change", function () { var tg = $("#tag" + id.slice(4)); if (tg) tg.innerHTML = ""; });
+    });
+    $("#comment").addEventListener("input", function () { $("#comment").removeAttribute("data-ai"); });
+    ["noteEE", "noteEO", "examiner", "corrDate", "comment"].forEach(function (id) {
+      var el = $("#" + id); el.addEventListener("input", updateSummary); el.addEventListener("change", updateSummary);
+    });
+    $("#printBtn").addEventListener("click", function () {
+      try {
+        updateSummary();
+        if ($("#noteEE").value === "" || $("#noteEO").value === "") {
+          if (!confirm("Les notes EE et/ou EO ne sont pas encore attribuées. Imprimer quand même ?")) return;
+        }
+        var old = document.title;
+        document.title = "Bulletin_" + (c.candidate.name || "candidat").replace(/[^\wÀ-ÿ]+/g, "_") + "_" + t.testId;
+        window.print();
+        setTimeout(function () { document.title = old; }, 1000);
+      } catch (e) { alert("Impression impossible : " + e.message); }
+    });
+    $("#exportRes").addEventListener("click", function () {
+      try {
+        var s = summary();
+        var out = { format: "NGL-TCF-RESULTATS", testId: t.testId, candidate: c.candidate, submittedAt: c.submittedAt, correctedAt: $("#corrDate").value, examiner: $("#examiner").value,
+          results: s.rows.map(function (r) { return { epreuve: r.label, brut: r.raw, score699: r.s699, cecrl: r.cefr, nclc: r.nclc }; }), comment: $("#comment").value, correctionIA: CUR.ai || null };
+        download(JSON.stringify(out, null, 2), "resultats_" + t.testId + "_" + (c.candidate.name || "candidat").replace(/[^\wÀ-ÿ]+/g, "_") + ".json", "application/json");
+      } catch (e) { alert(e.message); }
+    });
+    updateSummary();
+    $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function summary() {
+    var co = CUR.co, ce = CUR.ce;
+    var ee = expInfo($("#noteEE") ? $("#noteEE").value : "");
+    var eo = expInfo($("#noteEO") ? $("#noteEO").value : "");
+    var rows = [
+      { label: "Compréhension Orale", raw: co.correct + " / " + co.total, s699: co.s699, cefr: co.cefr, nclc: nclcFrom(NCLC_CO, co.s699) },
+      { label: "Compréhension Écrite", raw: ce.correct + " / " + ce.total, s699: ce.s699, cefr: ce.cefr, nclc: nclcFrom(NCLC_CE, ce.s699) },
+      { label: "Expression Écrite", raw: ee ? ee.note + " / 20" : "—", s699: ee ? ee.s699 : null, cefr: ee ? ee.cefr : "—", nclc: ee ? ee.nclc : "—" },
+      { label: "Expression Orale", raw: eo ? eo.note + " / 20" : "—", s699: eo ? eo.s699 : null, cefr: eo ? eo.cefr : "—", nclc: eo ? eo.nclc : "—" }
+    ];
+    var complete = !!(ee && eo);
+    var minN = null;
+    if (complete) {
+      minN = rows.reduce(function (m, r) { return Math.min(m, r.nclc === "< 4" ? 0 : nclcNum(r.nclc)); }, 99);
+    }
+    return { rows: rows, complete: complete, minNclc: minN };
+  }
+
+  function updateSummary() {
+    if (!CUR) return;
+    try {
+      var s = summary(), c = CUR.copy, t = CUR.test;
+      $("#kpis").innerHTML = s.rows.map(function (r) {
+        return '<div class="kpi"><div class="t">' + esc(r.label) + '</div><div class="v">' + (r.s699 == null ? '—' : r.s699 + '<span style="font-size:14px;color:var(--muted)"> /699</span>') +
+          '</div><div class="s">Brut : ' + esc(r.raw) + ' · CECRL <b>' + esc(r.cefr) + '</b> · NCLC <b>' + esc(r.nclc) + '</b></div></div>';
+      }).join("");
+
+      var grid = function (g) {
+        return '<div class="b-grid">' + g.rows.map(function (r) {
+          return '<span class="' + (r.ok ? 'ok' : 'ko') + '">' + r.n + '<br>' + (r.given || '–') + (r.ok ? '' : '/' + r.q.correctAnswer) + '</span>';
+        }).join("") + '</div>';
+      };
+      var eeSub = Array.isArray(c.expressionEcrite) ? c.expressionEcrite : [];
+      var eeWords = (t.ee || []).map(function (task, k) {
+        var sub = eeSub.filter(function (x) { return String(x.id) === String(task.id); })[0] || eeSub[k] || {};
+        var n = countWords(sub.text || "");
+        return "T" + (k + 1) + " : " + n + " mots (" + task.minWords + "–" + task.maxWords + ")" + (n >= task.minWords && n <= task.maxWords ? "" : " ⚠");
+      }).join(" · ");
+      var corrDate = $("#corrDate").value ? new Date($("#corrDate").value + "T12:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" }) : "—";
+
+      $("#bulletin").innerHTML =
+        '<div class="b-head"><div class="b-school"><img class="b-logo" src="logo.png" alt="NextGen Languages"><div>' +
+          '<div class="small" style="color:#555">' + esc(SCHOOL_CITY) + ', Algérie<br>' + esc(SCHOOL_EMAIL) + '</div></div></div>' +
+          '<div style="text-align:right"><p class="b-title">Bulletin de résultats</p><div style="font-size:12px;color:#555">Examen blanc TCF Canada</div></div></div>' +
+        '<div class="b-meta">' +
+          '<div><b>Candidat :</b> ' + esc((c.candidate.civility ? c.candidate.civility + " " : "") + (c.candidate.name || "—")) + '</div><div><b>Test :</b> ' + esc(t.testId) + ' — ' + esc(t.title || "") + '</div>' +
+          '<div><b>Email :</b> ' + esc(c.candidate.email || "—") + '</div><div><b>Date de passation :</b> ' + fmtDate(c.submittedAt) + '</div>' +
+          '<div><b>Téléphone :</b> ' + esc(c.candidate.phone || "—") + '</div><div><b>Date de correction :</b> ' + esc(corrDate) + '</div>' +
+        '</div>' +
+        '<table class="b-table"><thead><tr><th>Épreuve</th><th class="c">Résultat brut</th><th class="c">Score estimé /699</th><th class="c">Niveau CECRL</th><th class="c">NCLC</th></tr></thead><tbody>' +
+          s.rows.map(function (r) {
+            return '<tr><td><b>' + esc(r.label) + '</b></td><td class="c">' + esc(r.raw) + '</td><td class="c">' + (r.s699 == null ? '—' : r.s699) + '</td><td class="c"><b>' + esc(r.cefr) + '</b></td><td class="c"><b>' + esc(r.nclc) + '</b></td></tr>';
+          }).join("") +
+          '<tr class="total"><td>Niveau NCLC global (le plus faible des 4)</td><td class="c" colspan="4">' +
+            (s.complete ? (s.minNclc >= 4 ? "NCLC " + (s.minNclc >= 10 ? "10+" : s.minNclc) : "Inférieur à NCLC 4") : "En attente des notes d'expression") + '</td></tr>' +
+        '</tbody></table>' +
+        '<div class="b-sec">Compréhension Orale — détail (réponse / corrigé)</div>' + grid(CUR.co) +
+        '<div class="b-sec">Compréhension Écrite — détail (réponse / corrigé)</div>' + grid(CUR.ce) +
+        '<div class="b-sec">Expression Écrite — longueur des productions</div><div>' + esc(eeWords) + '</div>' +
+        aiBulletinLine() +
+        '<div class="b-sec">Appréciation de l\'enseignant</div><div class="b-comment">' + (esc($("#comment").value) || '<span style="color:#999">—</span>') + '</div>' +
+        '<div class="b-sign"><div>Correcteur : ' + esc($("#examiner").value || "") + '</div><div>Signature et cachet de l\'établissement</div></div>' +
+        '<div class="b-foot">Ce bulletin est délivré par ' + esc(SCHOOL_NAME) + ' dans le cadre d\'un examen blanc d\'entraînement. Les scores /699 et NCLC sont des estimations : ce document ne remplace pas l\'attestation officielle du TCF Canada délivrée par France Éducation International.</div>';
+      syncPrintArea();
+    } catch (e) { console.error(e); }
+  }
+  function syncPrintArea() {
+    var pa = $("#printArea"), b = $("#bulletin");
+    if (pa) pa.innerHTML = b ? '<div class="bulletin">' + b.innerHTML + '</div>' : '';
+  }
+  window.addEventListener("beforeprint", function () { try { if (CUR) updateSummary(); } catch (e) { } });
+
+  /* ================== CORRECTION PAR L'IA ================== */
+  function getPin() {
+    var p = null;
+    try { p = sessionStorage.getItem("ngl_teacher_pin"); } catch (e) { }
+    if (!p) {
+      p = window.prompt("Code PIN enseignant (nécessaire pour la correction par l'IA) :", "");
+      if (p) { p = p.trim(); try { sessionStorage.setItem("ngl_teacher_pin", p); } catch (e) { } }
+    }
+    return p;
+  }
+  function parseAIJson(txt) {
+    var a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+    if (a < 0 || b <= a) throw new Error("Réponse de l'IA illisible.");
+    return JSON.parse(txt.slice(a, b + 1));
+  }
+  function sanitizeAI(r) {
+    var C = ["realisationTache", "coherence", "lexique", "grammaire"];
+    r = r && typeof r === "object" ? r : {};
+    r.criteres = r.criteres && typeof r.criteres === "object" ? r.criteres : {};
+    var sum = 0;
+    C.forEach(function (k) {
+      var c = r.criteres[k] && typeof r.criteres[k] === "object" ? r.criteres[k] : {};
+      var n = Number(c.note); if (!isFinite(n)) n = 0;
+      n = Math.max(0, Math.min(5, Math.round(n * 2) / 2));
+      c.note = n; c.commentaire = String(c.commentaire || "");
+      r.criteres[k] = c; sum += n;
+    });
+    // La note est recalculée à partir des critères : cohérence garantie
+    r.noteSur20 = Math.max(0, Math.min(20, Math.round(sum)));
+    var inf = expInfo(r.noteSur20); r.cecrl = inf ? inf.cefr : "—";
+    ["pointsForts", "axesAmelioration"].forEach(function (k) { r[k] = Array.isArray(r[k]) ? r[k].map(String).slice(0, 5) : []; });
+    r.erreurs = Array.isArray(r.erreurs) ? r.erreurs.filter(function (e) { return e && e.extrait; }).slice(0, 12) : [];
+    r.commentaire = String(r.commentaire || "");
+    return r;
+  }
+  function callAI(kind, task) {
+    if (location.protocol === "file:") return Promise.reject(new Error("La correction IA fonctionne uniquement sur le site déployé sur Netlify (pas en ouvrant le fichier sur l'ordinateur)."));
+    var pin = getPin();
+    if (!pin) return Promise.reject(new Error("Code PIN manquant."));
+    var attempt = function (n) {
+      return fetch(AI_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin, kind: kind, task: task }) })
+        .then(function (res) {
+          if (res.status === 404) throw new Error("Fonction IA introuvable (404) : le site a sans doute été déployé par glisser-déposer. Déployez-le avec GitHub ou Netlify CLI (voir le guide).");
+          if (!res.ok) {
+            return res.text().then(function (t) {
+              var m = t; try { m = JSON.parse(t).error || t; } catch (e) { }
+              if (res.status === 401) { try { sessionStorage.removeItem("ngl_teacher_pin"); } catch (e) { } }
+              throw new Error(m || ("Erreur serveur " + res.status));
+            });
+          }
+          if (!res.body || !res.body.getReader) return res.text();
+          var reader = res.body.getReader(), dec = new TextDecoder(), txt = "";
+          var pump = function () {
+            return reader.read().then(function (r) {
+              if (r.done) return txt;
+              txt += dec.decode(r.value, { stream: true });
+              return pump();
+            });
+          };
+          return pump();
+        })
+        .then(function (txt) {
+          var k = txt.indexOf("[[ERREUR_IA]]");
+          if (k >= 0) throw new Error(txt.slice(k + 13).trim() || "Erreur de l'IA.");
+          return sanitizeAI(parseAIJson(txt));
+        })
+        .catch(function (e) {
+          // une nouvelle tentative si la réponse était illisible ou la connexion coupée
+          if (n < 1 && !/PIN|404|introuvable|configurée|Netlify \(pas/.test(e.message)) return attempt(n + 1);
+          throw e;
+        });
+    };
+    return attempt(0);
+  }
+  function aiJobs(kinds) {
+    var c = CUR.copy, t = CUR.test, jobs = [];
+    var ee = Array.isArray(c.expressionEcrite) ? c.expressionEcrite : [];
+    var eo = Array.isArray(c.expressionOrale) ? c.expressionOrale : [];
+    if (kinds.indexOf("ee") >= 0) (t.ee || []).forEach(function (task, k) {
+      var sub = ee.filter(function (x) { return String(x.id) === String(task.id); })[0] || ee[k] || {};
+      var text = sub.text || "";
+      jobs.push({ kind: "ee", k: k, label: "EE — " + task.title, empty: !text.trim(),
+        task: { title: task.title, prompt: task.prompt, minWords: task.minWords, maxWords: task.maxWords, documents: task.documents || [], text: text, wordCount: countWords(text) } });
+    });
+    if (kinds.indexOf("eo") >= 0) (t.eo || []).forEach(function (task, k) {
+      var sub = eo.filter(function (x) { return String(x.id) === String(task.id); })[0] || eo[k] || {};
+      var text = sub.transcript || "";
+      jobs.push({ kind: "eo", k: k, label: "EO — " + task.title, empty: !text.trim(),
+        task: { title: task.title, prompt: task.prompt, speakTimeSec: task.speakTimeSec, text: text, wordCount: countWords(text) } });
+    });
+    return jobs;
+  }
+  var aiRunning = false;
+  function runAI(kinds) {
+    if (!CUR || aiRunning) return;
+    var jobs = aiJobs(kinds);
+    var eoJ = jobs.filter(function (j) { return j.kind === "eo"; });
+    if (eoJ.length && eoJ.every(function (j) { return j.empty; })) {
+      jobs = jobs.filter(function (j) { return j.kind !== "eo"; });
+      kinds = kinds.filter(function (k) { return k !== "eo"; });
+      toast("Pas de transcription orale dans cette copie : notez l'EO à partir des enregistrements.", 4500);
+      if (!kinds.length) return;
+    }
+    kinds.forEach(function (kd) { CUR.ai[kd] = {}; });
+    aiRunning = true;
+    ["#aiAll", "#aiEE", "#aiEO"].forEach(function (id) { $(id).disabled = true; });
+    var st = $("#aiStatus");
+    st.innerHTML = jobs.map(function (j, i) {
+      return '<div class="ai-line" id="aiL' + i + '"><span>' + esc(j.label) + '</span><span class="st">' +
+        (j.empty ? '<span class="na-t">Rien à corriger</span>' : '<span class="spin"></span>') + '</span></div>';
+    }).join("");
+    var errors = [];
+    var promises = jobs.map(function (j, i) {
+      if (j.empty) { CUR.ai[j.kind][j.k] = { vide: true, noteSur20: 0 }; return Promise.resolve(); }
+      return callAI(j.kind, j.task).then(function (r) {
+        CUR.ai[j.kind][j.k] = r;
+        $("#aiL" + i + " .st").innerHTML = '<span class="ok-t">' + r.noteSur20 + ' / 20 · ' + esc(r.cecrl) + '</span>';
+      }).catch(function (e) {
+        errors.push(j.label + " : " + e.message);
+        $("#aiL" + i + " .st").innerHTML = '<span class="ko-t">Échec</span>';
+      });
+    });
+    Promise.all(promises).then(function () {
+      aiRunning = false;
+      ["#aiAll", "#aiEE", "#aiEO"].forEach(function (id) { $(id).disabled = false; });
+      if (errors.length) {
+        st.insertAdjacentHTML("beforeend", '<div class="notice error"><b>Certaines corrections ont échoué :</b><ul class="tight">' +
+          errors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + '</ul>Vous pouvez relancer ou noter manuellement.</div>');
+      }
+      kinds.forEach(function (kd) { applyAINote(kd); });
+      fillAIComment();
+      renderAIOut();
+      updateSummary();
+      if (CUR.server) saveToServer({ withAI: true, silent: true });
+      if (!errors.length) toast("Correction IA terminée : notes EE/EO remplies.", 3500);
+    });
+  }
+  function aiGlobal(kind) {
+    var res = CUR && CUR.ai && CUR.ai[kind];
+    var n = (CUR.test[kind] || []).length;
+    if (!res || !n) return null;
+    var sum = 0, got = 0, fail = 0;
+    for (var k = 0; k < n; k++) {
+      var r = res[k];
+      if (!r) { fail++; continue; }
+      sum += r.noteSur20 || 0; got++;
+    }
+    if (fail || !got) return null;     // pas de note globale si une tâche a échoué
+    return Math.round(sum / n);
+  }
+  function applyAINote(kind) {
+    var g = aiGlobal(kind);
+    var sel = $(kind === "ee" ? "#noteEE" : "#noteEO"), tag = $(kind === "ee" ? "#tagEE" : "#tagEO");
+    if (g == null || !sel) return;
+    sel.value = String(g);
+    if (tag) tag.innerHTML = '<span class="ai-tag">proposée par l\'IA</span>';
+  }
+  function fillAIComment() {
+    var box = $("#comment");
+    if (!box || (box.value.trim() && box.getAttribute("data-ai") !== "1")) return;
+    var part = function (kind, label) {
+      var res = CUR.ai[kind] || {}, keys = Object.keys(res).filter(function (k) { return res[k] && !res[k].vide; });
+      if (!keys.length) return "";
+      var pf = [], ax = [];
+      keys.forEach(function (k) { pf = pf.concat(res[k].pointsForts.slice(0, 1)); ax = ax.concat(res[k].axesAmelioration.slice(0, 1)); });
+      var uniq = function (arr) { return arr.filter(function (x, i) { return x && arr.indexOf(x) === i; }); };
+      pf = uniq(pf); ax = uniq(ax);
+      var g = aiGlobal(kind);
+      return label + (g != null ? " (" + g + "/20)" : "") + " — Points forts : " + pf.join(" ; ") + ". À travailler : " + ax.join(" ; ") + ".";
+    };
+    var txt = [part("ee", "Expression écrite"), part("eo", "Expression orale")].filter(Boolean).join("\n");
+    if (txt) { box.value = txt; box.setAttribute("data-ai", "1"); }
+  }
+  function renderAIOut() {
+    var CRIT = { realisationTache: "Réalisation de la tâche", coherence: "Cohérence et organisation", lexique: "Lexique", grammaire: "Grammaire" };
+    var block = function (kind, title) {
+      var res = CUR.ai[kind] || {}, tasks = CUR.test[kind] || [];
+      if (!Object.keys(res).length) return "";
+      var g = aiGlobal(kind);
+      return '<h3 style="margin-top:18px">' + title + (g != null ? ' — note proposée : ' + g + ' / 20' : '') + '</h3>' +
+        tasks.map(function (task, k) {
+          var r = res[k];
+          if (!r) return '<div class="ai-task"><b>' + esc(task.title) + '</b> — <span class="ko-t">non corrigée</span></div>';
+          if (r.vide) return '<div class="ai-task"><b>' + esc(task.title) + '</b> — <span class="na-t">aucune production (0/20)</span></div>';
+          return '<div class="ai-task"><div class="row"><b>' + esc(task.title) + '</b><span class="spacer"></span><span class="ai-note">' + r.noteSur20 + ' / 20</span><span class="lvl">' + esc(r.cecrl) + '</span></div>' +
+            '<table class="ai-crit" style="margin-top:8px"><tbody>' + Object.keys(CRIT).map(function (ck) {
+              var c = r.criteres[ck];
+              return '<tr><td style="width:210px"><b>' + CRIT[ck] + '</b></td><td class="c" style="width:70px">' + c.note + ' / 5</td><td>' + esc(c.commentaire) + '</td></tr>';
+            }).join("") + '</tbody></table>' +
+            '<div class="grid2" style="margin-top:8px"><div><b class="small">Points forts</b><ul class="tight small">' + r.pointsForts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+            '<div><b class="small">À améliorer</b><ul class="tight small">' + r.axesAmelioration.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>' +
+            (r.erreurs.length ? '<details><summary>' + r.erreurs.length + ' erreur(s) relevée(s)</summary><table class="ai-err"><thead><tr><th>Extrait</th><th>Correction</th><th>Type</th></tr></thead><tbody>' +
+              r.erreurs.map(function (e) { return '<tr><td class="x">' + esc(e.extrait) + '</td><td class="ok">' + esc(e.correction) + '</td><td>' + esc(e.type) + '</td></tr>'; }).join("") +
+              '</tbody></table></details>' : '') +
+            (r.commentaire ? '<p class="small" style="margin:8px 0 0"><i>' + esc(r.commentaire) + '</i></p>' : '') +
+            '</div>';
+        }).join("");
+    };
+    $("#aiOut").innerHTML = block("ee", "Expression Écrite") + block("eo", "Expression Orale (sur transcription)");
+  }
+  function aiBulletinLine() {
+    if (!CUR || !CUR.ai) return "";
+    var line = function (kind, label) {
+      var res = CUR.ai[kind] || {}, tasks = CUR.test[kind] || [];
+      if (!Object.keys(res).length) return "";
+      return label + " : " + tasks.map(function (t, k) { var r = res[k]; return "T" + (k + 1) + " " + (r ? r.noteSur20 + "/20" : "—"); }).join(" · ");
+    };
+    var parts = [line("ee", "Expression écrite"), line("eo", "Expression orale (transcription)")].filter(Boolean);
+    if (!parts.length) return "";
+    return '<div class="b-sec">Correction assistée par IA (notes par tâche, validées par l\'enseignant)</div><div>' + esc(parts.join("   |   ")) + '</div>';
+  }
+
+  /* ================== COPIES REÇUES (serveur) ================== */
+  var INBOX = [];
+  var inboxTimer = null;
+  var AI_LABEL = { en_attente: ["IA en attente", "st-wait"], en_cours: ["IA en cours…", "st-run"], termine: ["Corrigée", "st-ok"], erreur: ["Erreur IA", "st-err"], non_configuree: ["IA non configurée", "st-err"] };
+
+  function api(method, query, body) {
+    if (location.protocol === "file:") return Promise.reject(new Error("Les copies reçues ne sont visibles que sur le site publié sur Netlify."));
+    var pin = getPin();
+    if (!pin) return Promise.reject(new Error("Code PIN manquant."));
+    return fetch(RESULTS_ENDPOINT + (query || ""), {
+      method: method, headers: { "Content-Type": "application/json", "x-teacher-pin": pin },
+      body: body ? JSON.stringify(body) : undefined, cache: "no-store"
+    }).then(function (res) {
+      if (res.status === 404 && !query) throw new Error("Service des copies introuvable (404) : publiez le site avec GitHub ou Netlify CLI (voir LISEZ-MOI).");
+      return res.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) { }
+        if (res.status === 401) { try { sessionStorage.removeItem("ngl_teacher_pin"); } catch (e) { } }
+        if (!res.ok) throw new Error((j && j.error) || ("Erreur serveur " + res.status));
+        return j;
+      });
+    });
+  }
+  function isStale(it) {
+    var started = Date.parse(it.aiStartedAt || it.receivedAt || 0);
+    if (it.aiStatus === "en_attente") return Date.now() - Date.parse(it.receivedAt || 0) > 3 * 60000;
+    if (it.aiStatus === "en_cours") return Date.now() - started > 12 * 60000;
+    return false;
+  }
+  function cell(r) { return r ? '<b>' + esc(r.nclc) + '</b> <span class="small muted">(' + esc(r.raw) + ')</span>' : '<span class="na-t">—</span>'; }
+  function loadInbox(silent) {
+    var msgBox = $("#inboxMsg");
+    if (location.protocol === "file:") {
+      msgBox.innerHTML = '<div class="notice warn">Les copies reçues automatiquement s\'affichent uniquement sur le site publié (Netlify). Ici, utilisez le dépôt de fichier ci-dessous.</div>';
+      return;
+    }
+    if (!silent) msgBox.innerHTML = '<div class="small muted" style="margin-top:8px"><span class="spin"></span> Chargement des copies…</div>';
+    api("GET", "").then(function (j) {
+      INBOX = (j && j.items) || [];
+      msgBox.innerHTML = (j && !j.aiConfigured) ? '<div class="notice warn">La clé ANTHROPIC_API_KEY n\'est pas configurée : l\'EE et l\'EO ne seront pas corrigées automatiquement (notez-les à la main).</div>' : '';
+      renderInbox();
+      clearTimeout(inboxTimer);
+      if (INBOX.some(function (it) { return (it.aiStatus === "en_attente" || it.aiStatus === "en_cours") && !isStale(it); })) {
+        inboxTimer = setTimeout(function () { if (!document.hidden) loadInbox(true); }, 20000);
+      }
+    }).catch(function (e) {
+      msgBox.innerHTML = '<div class="notice error">' + esc(e.message) + '</div>';
+    });
+  }
+  function renderInbox() {
+    var q = ($("#inboxSearch").value || "").toLowerCase().trim();
+    var items = INBOX.filter(function (it) {
+      if (!q) return true;
+      return ((it.candidate && (it.candidate.name + " " + it.candidate.email)) + " " + it.testId).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!INBOX.length) { $("#inboxList").innerHTML = '<p class="muted">Aucune copie reçue pour le moment.</p>'; return; }
+    $("#inboxList").innerHTML = '<table><thead><tr><th>Reçue le</th><th>Candidat</th><th>Test</th><th class="c">CO</th><th class="c">CE</th><th class="c">EE</th><th class="c">EO</th><th class="c">NCLC global</th><th class="c">Statut</th><th></th></tr></thead><tbody>' +
+      items.map(function (it) {
+        var f = it.final || {};
+        var lab = it.validated ? ["Validée ✓", "st-val"] : (AI_LABEL[it.aiStatus] || [it.aiStatus || "—", "st-wait"]);
+        if (!it.validated && isStale(it)) lab = ["IA bloquée", "st-err"];
+        if (!it.validated && it.aiStatus === "termine" && !(it.final && it.final.eo)) lab = ["EO à noter", "st-run"];
+        var d = new Date(it.receivedAt);
+        return '<tr class="row-link" data-id="' + esc(it.id) + '"><td>' + (isNaN(d) ? "—" : d.toLocaleDateString("fr-FR") + " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) + '</td>' +
+          '<td><b>' + esc(it.candidate && it.candidate.name) + '</b><div class="small muted">' + esc(it.candidate && it.candidate.email) + '</div></td>' +
+          '<td>' + esc(it.testId) + '</td><td class="c">' + cell(f.co) + '</td><td class="c">' + cell(f.ce) + '</td><td class="c">' + cell(f.ee) + '</td><td class="c">' + cell(f.eo) + '</td>' +
+          '<td class="c">' + (f.complete ? '<b style="font-size:16px">NCLC ' + esc(f.nclcGlobal) + '</b>' : '<span class="na-t">en attente</span>') + '</td>' +
+          '<td class="c"><span class="st-badge ' + lab[1] + '">' + esc(lab[0]) + '</span></td>' +
+          '<td class="c"><button class="btn btn-outline" data-open="' + esc(it.id) + '">Ouvrir</button> <button class="btn btn-outline" data-del="' + esc(it.id) + '" title="Supprimer" aria-label="Supprimer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>';
+      }).join("") + '</tbody></table>' + (items.length ? '' : '<p class="muted">Aucun résultat pour cette recherche.</p>');
+    $all("[data-open]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); openRecord(b.getAttribute("data-open")); }); });
+    $all("tr.row-link").forEach(function (tr) { tr.addEventListener("click", function () { openRecord(tr.getAttribute("data-id")); }); });
+    $all("[data-del]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var id = b.getAttribute("data-del");
+        var it = INBOX.filter(function (x) { return x.id === id; })[0];
+        if (!confirm("Supprimer définitivement la copie de " + (it && it.candidate ? it.candidate.name : "ce candidat") + " ? Cette action est irréversible.")) return;
+        api("DELETE", "?id=" + encodeURIComponent(id)).then(function () {
+          toast("Copie supprimée."); if (CUR && CUR.server && CUR.server.id === id) { CUR = null; $("#results").innerHTML = ""; }
+          loadInbox(true);
+        }).catch(function (err) { alert(err.message); });
+      });
+    });
+  }
+  function openRecord(id) {
+    $("#inboxMsg").innerHTML = '<div class="small muted" style="margin-top:8px"><span class="spin"></span> Ouverture de la copie…</div>';
+    api("GET", "?id=" + encodeURIComponent(id)).then(function (rec) {
+      $("#inboxMsg").innerHTML = "";
+      pendingServer = rec;
+      loadCopyObject(rec.copy, "copie reçue de " + (rec.candidate && rec.candidate.name ? rec.candidate.name : "candidat"));
+      // Secours : si la correction IA en arrière-plan n'a pas abouti, on la lance depuis le portail
+      var it = { aiStatus: rec.ai && rec.ai.status, aiStartedAt: rec.ai && rec.ai.startedAt, receivedAt: rec.receivedAt };
+      if (CUR && CUR.server && !(rec.teacher && rec.teacher.validated) && (it.aiStatus === "erreur" || isStale(it))) {
+        toast("La correction IA n'a pas abouti sur le serveur : relance depuis le portail…", 3500);
+        runAI(["ee", "eo"]);
+      }
+    }).catch(function (e) { $("#inboxMsg").innerHTML = '<div class="notice error">' + esc(e.message) + '</div>'; });
+  }
+  function hydrateFromServer() {
+    var rec = CUR.server;
+    var ai = rec.ai || {};
+    CUR.ai = { ee: ai.ee || {}, eo: ai.eo || {} };
+    var lab = AI_LABEL[ai.status] || [ai.status || "", "st-wait"];
+    $("#srvAi").innerHTML = '<span class="st-badge ' + (rec.teacher && rec.teacher.validated ? 'st-val' : lab[1]) + '">' + esc(rec.teacher && rec.teacher.validated ? "Validée ✓" : lab[0]) + '</span>' +
+      (ai.status === "en_cours" ? ' <button class="btn btn-outline" id="srvReload"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg> Actualiser</button>' : '') +
+      (ai.errors && ai.errors.length ? ' <span class="small ko-t" title="' + esc(ai.errors.join(" | ")) + '">' + ai.errors.length + ' erreur(s)</span>' : '');
+    var rl = $("#srvReload"); if (rl) rl.addEventListener("click", function () { openRecord(rec.id); });
+    if (Object.keys(CUR.ai.ee).length || Object.keys(CUR.ai.eo).length) renderAIOut();
+    var n = rec.notes || {};
+    if (n.ee != null) { $("#noteEE").value = String(n.ee); if (n.source === "ia") $("#tagEE").innerHTML = '<span class="ai-tag">proposée par l\'IA</span>'; }
+    if (n.eo != null) { $("#noteEO").value = String(n.eo); if (n.source === "ia") $("#tagEO").innerHTML = '<span class="ai-tag">proposée par l\'IA</span>'; }
+    var tch = rec.teacher || {};
+    if (tch.examiner) $("#examiner").value = tch.examiner;
+    if (tch.corrDate) $("#corrDate").value = tch.corrDate;
+    if (tch.comment) $("#comment").value = tch.comment;
+    else if (Object.keys(CUR.ai.ee).length || Object.keys(CUR.ai.eo).length) fillAIComment();
+    $("#srvSave").addEventListener("click", function () { saveToServer({}); });
+    $("#srvValidate").addEventListener("click", function () {
+      if ($("#noteEE").value === "" || $("#noteEO").value === "") { alert("Attribuez d'abord les notes EE et EO (ou lancez la correction IA)."); return; }
+      saveToServer({ validate: true });
+    });
+    $("#srvSaved").textContent = rec.updatedAt ? "Dernier enregistrement : " + fmtDate(rec.updatedAt) : "";
+  }
+  function saveToServer(opt) {
+    opt = opt || {};
+    if (!CUR || !CUR.server) return Promise.resolve();
+    var tagged = $("#tagEE").innerHTML || $("#tagEO").innerHTML;
+    var body = {
+      notes: { ee: $("#noteEE").value, eo: $("#noteEO").value, source: tagged ? "ia" : "enseignant" },
+      teacher: { comment: $("#comment").value, examiner: $("#examiner").value, corrDate: $("#corrDate").value,
+        validated: opt.validate ? true : !!(CUR.server.teacher && CUR.server.teacher.validated) }
+    };
+    if (opt.withAI) {
+      var errs = [];
+      ["ee", "eo"].forEach(function (k) { (CUR.test[k] || []).forEach(function (_, i) { if (!CUR.ai[k][i]) errs.push(k.toUpperCase() + " tâche " + (i + 1) + " non corrigée"); }); });
+      body.ai = { status: errs.length ? "erreur" : "termine", ee: CUR.ai.ee, eo: CUR.ai.eo, errors: errs };
+    }
+    $("#srvSaved").textContent = "Enregistrement…";
+    return api("PUT", "?id=" + encodeURIComponent(CUR.server.id), body).then(function () {
+      CUR.server.teacher = body.teacher;
+      $("#srvSaved").textContent = "✓ Enregistré à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      if (opt.validate) { toast("Résultat final validé et enregistré.", 3000); var b = $("#srvAi"); if (b) b.innerHTML = '<span class="st-badge st-val">Validée ✓</span>'; }
+      else if (!opt.silent) toast("Modifications enregistrées.");
+      loadInbox(true);
+    }).catch(function (e) { $("#srvSaved").textContent = ""; alert("Enregistrement impossible : " + e.message); });
+  }
+  $("#inboxRefresh").addEventListener("click", function () { loadInbox(false); });
+  $("#inboxSearch").addEventListener("input", renderInbox);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && lock.classList.contains("hidden")) loadInbox(true); });
+
+  function makeDemoCopy() {
+    var t = findTest("TCF_01") || DB[0];
+    if (!t) throw new Error("Aucun test disponible dans tests_db.js.");
+    function pick(q, i, rate) {
+      var lv = LEVELS.indexOf(q.level);
+      var good = (i * 7 + lv * 3) % 10 < rate[lv];
+      if (good) return q.correctAnswer;
+      var L = ["A", "B", "C", "D"]; return L[(L.indexOf(q.correctAnswer) + 1 + (i % 3)) % 4];
+    }
+    var rate = [10, 9, 8, 6, 4, 3];
+    var demoTexts = [
+      "Salut Karim,\nJe t'écris de ma nouvelle ville ! Mon appartement est petit mais très lumineux : il y a une chambre, un salon avec une grande fenêtre et une cuisine équipée. Le quartier est calme et il y a un joli parc juste à côté. Il y a aussi une boulangerie et un marché le samedi. Est-ce que tu veux venir me rendre visite le mois prochain ? On pourra se promener au bord du fleuve et goûter les spécialités locales. Réponds-moi vite !\nÀ bientôt,\nAmina",
+      "Une matinée solidaire au cœur de notre quartier\nSamedi dernier, j'ai participé pour la première fois à la collecte alimentaire organisée par notre association. Dès huit heures, une vingtaine de bénévoles se sont retrouvés devant le supermarché pour accueillir les clients et leur expliquer notre action. J'ai été surprise par la générosité des habitants : en quelques heures, nous avons rempli plus de cinquante cartons de produits de première nécessité. Cette expérience m'a permis de rencontrer des voisins que je ne connaissais pas et de me sentir vraiment utile. Je pense que chacun peut donner un peu de son temps, même une heure par mois. Si vous hésitez encore, rejoignez-nous lors de la prochaine collecte : vous ne le regretterez pas !",
+      "Les deux documents présentent des visions opposées du télétravail. Le premier souligne ses avantages : moins de trajets, plus de temps libre et une meilleure productivité. Le second insiste au contraire sur l'isolement des salariés et la disparition des échanges entre collègues.\nÀ mon avis, le télétravail est un progrès, à condition de le pratiquer avec équilibre. Personnellement, je trouve qu'un modèle hybride est la meilleure solution : deux ou trois jours à la maison pour se concentrer, et le reste du temps au bureau pour garder le contact avec l'équipe. Par exemple, dans mon entreprise, les réunions importantes ont lieu le mardi, quand tout le monde est présent. Ainsi, on profite de la flexibilité sans perdre le lien social, qui reste essentiel au bien-être et à la créativité."
+    ];
+    return {
+      format: "NGL-TCF-COPIE", formatVersion: 1, testId: t.testId, testTitle: t.title,
+      candidate: { name: "Amina Démo", email: "amina.demo@example.com", phone: "+213 555 00 00 00" },
+      startedAt: new Date(Date.now() - 3 * 3600 * 1000).toISOString(), submittedAt: new Date().toISOString(),
+      answers: {
+        co: t.co.map(function (q, i) { return { id: q.id, answer: i === 37 ? null : pick(q, i, rate) }; }),
+        ce: t.ce.map(function (q, i) { return { id: q.id, answer: pick(q, i + 3, rate), marked: i % 11 === 0 }; })
+      },
+      expressionEcrite: t.ee.map(function (task, k) { var tx = demoTexts[k] || ""; return { id: task.id, title: task.title, text: tx, wordCount: countWords(tx) }; }),
+      expressionOrale: t.eo.map(function (task, k) {
+        var tr = [
+          "bonjour je m'appelle Amina j'ai 27 ans je viens de Constantine en Algérie je suis ingénieure en informatique j'ai travaillé pendant quatre ans dans une entreprise de télécommunications je suis mariée et j'ai une petite fille de trois ans dans mon temps libre j'aime lire et faire de la randonnée mon projet c'est d'immigrer au Canada à Montréal parce que il y a beaucoup d'opportunités dans mon domaine et je veux que ma fille grandit dans un environnement multiculturel",
+          "bonjour madame je vous appelle parce que je voudrais m'inscrire dans votre club de sport est-ce que vous pouvez me dire quels sont vos horaires d'ouverture et le week-end est-ce que c'est ouvert aussi d'accord et quels sont les tarifs il y a un abonnement mensuel ou annuel est-ce qu'il y a une réduction pour les étudiants quelles activités vous proposez j'aimerais faire de la natation et du yoga est-ce qu'il faut un certificat médical pour s'inscrire parfait merci beaucoup pour ces informations",
+          "alors à mon avis les réseaux sociaux ont des avantages et des inconvénients d'un côté ils permettent de garder le contact avec la famille qui est loin par exemple moi je parle avec mes parents tous les jours grâce à WhatsApp et aussi on peut rencontrer des personnes qui partagent les mêmes passions mais d'un autre côté beaucoup de gens passent trop de temps sur leur téléphone et ils oublient de parler avec les personnes qui sont à côté d'eux par exemple au restaurant on voit souvent des familles où chacun regarde son écran donc je pense que les réseaux sociaux peuvent rapprocher les gens à condition de les utiliser avec modération"
+        ][k] || "";
+        return { id: task.id, title: task.title, completed: true, recorded: k !== 1, transcript: tr, transcriptWords: countWords(tr) };
+      })
+    };
+  }
+
+  /* =================================================================
+   *  ONGLET 2 — GESTION DES TESTS
+   * ================================================================= */
+  var PENDING = [];      // nouveaux tests validés, pas encore publiés
+  var lastValidated = null;
+
+  function isStr(v) { return typeof v === "string" && v.trim().length > 0; }
+  function isInt(v, min) { return typeof v === "number" && isFinite(v) && Math.floor(v) === v && v >= (min || 0); }
+
+  function validateTest(t, takenIds) {
+    var errs = [], warns = [];
+    if (!t || typeof t !== "object" || Array.isArray(t)) { errs.push("Le test doit être un objet JSON { … }."); return { errs: errs, warns: warns }; }
+    if (!isStr(t.testId)) errs.push("« testId » manquant ou vide.");
+    else {
+      if (!/^[A-Za-z0-9_\-]+$/.test(t.testId)) errs.push("« testId » ne doit contenir que des lettres, chiffres, _ ou - (reçu : « " + t.testId + " »).");
+      if (takenIds && takenIds.indexOf(t.testId) >= 0) errs.push("L'identifiant « " + t.testId + " » existe déjà : choisissez un testId unique.");
+    }
+    if (!isStr(t.title)) errs.push("« title » manquant ou vide.");
+    if (!isStr(t.date)) warns.push("« date » manquante.");
+
+    function checkQCM(key, label, needFields) {
+      var arr = t[key];
+      if (!Array.isArray(arr)) { errs.push(label + " : le tableau « " + key + " » est absent."); return; }
+      if (arr.length !== 39) errs.push(label + " : " + arr.length + " question(s) trouvée(s) au lieu de 39.");
+      var seen = {}, dist = {};
+      arr.forEach(function (q, i) {
+        var tag = label + " — Question n°" + (i + 1) + (q && q.id != null ? " (id " + q.id + ")" : "");
+        if (!q || typeof q !== "object") { errs.push(tag + " : entrée invalide."); return; }
+        var miss = [];
+        if (q.id == null || q.id === "") miss.push("id");
+        else { if (seen[q.id]) errs.push(tag + " : id en double."); seen[q.id] = true; }
+        if (LEVELS.indexOf(q.level) < 0) miss.push("level (A1 à C2)");
+        else dist[q.level] = (dist[q.level] || 0) + 1;
+        needFields.forEach(function (f) { if (!isStr(q[f])) miss.push(f); });
+        if (!q.options || typeof q.options !== "object") miss.push("options");
+        else ["A", "B", "C", "D"].forEach(function (L) { if (!isStr(q.options[L])) miss.push("option " + L); });
+        if (["A", "B", "C", "D"].indexOf(q.correctAnswer) < 0) miss.push("correctAnswer (A, B, C ou D)");
+        if (miss.length) errs.push(tag + " incomplète : " + miss.join(", ") + ".");
+      });
+      var expected = { A1: 4, A2: 6, B1: 9, B2: 10, C1: 6, C2: 4 };
+      var diff = LEVELS.filter(function (L) { return (dist[L] || 0) !== expected[L]; });
+      if (arr.length === 39 && diff.length) warns.push(label + " : répartition des niveaux différente du barème officiel (4·6·9·10·6·4). Reçu : " +
+        LEVELS.map(function (L) { return L + "=" + (dist[L] || 0); }).join(", ") + ". Le score /699 sera recalculé proportionnellement.");
+    }
+    checkQCM("co", "CO", ["audioText"]);
+    checkQCM("ce", "CE", ["text", "question"]);
+    if (Array.isArray(t.co)) t.co.forEach(function (q, i) { if (q && !isStr(q.question)) warns.push("CO — Question n°" + (i + 1) + " : pas de champ « question » (facultatif, mais recommandé)."); });
+
+    if (!Array.isArray(t.ee)) errs.push("EE : le tableau « ee » est absent.");
+    else {
+      if (t.ee.length !== 3) errs.push("EE : " + t.ee.length + " tâche(s) au lieu de 3.");
+      t.ee.forEach(function (x, i) {
+        var tag = "EE — Tâche n°" + (i + 1), miss = [];
+        if (!x || typeof x !== "object") { errs.push(tag + " : entrée invalide."); return; }
+        if (x.id == null) miss.push("id");
+        if (!isStr(x.title)) miss.push("title");
+        if (!isStr(x.prompt)) miss.push("prompt");
+        if (!isInt(x.minWords, 1)) miss.push("minWords (nombre)");
+        if (!isInt(x.maxWords, 1)) miss.push("maxWords (nombre)");
+        if (miss.length) errs.push(tag + " incomplète : " + miss.join(", ") + ".");
+        if (isInt(x.minWords, 1) && isInt(x.maxWords, 1) && x.minWords >= x.maxWords) errs.push(tag + " : minWords doit être inférieur à maxWords.");
+        if (i === 2) {
+          if (!Array.isArray(x.documents) || x.documents.length !== 2) errs.push(tag + " : il faut exactement 2 documents dans « documents ».");
+          else x.documents.forEach(function (d, j) { if (!d || !isStr(d.text)) errs.push(tag + " — Document " + (j + 1) + " : texte manquant."); else if (!isStr(d.title)) warns.push(tag + " — Document " + (j + 1) + " : titre manquant."); });
+        }
+      });
+    }
+    if (!Array.isArray(t.eo)) errs.push("EO : le tableau « eo » est absent.");
+    else {
+      if (t.eo.length !== 3) errs.push("EO : " + t.eo.length + " tâche(s) au lieu de 3.");
+      t.eo.forEach(function (x, i) {
+        var tag = "EO — Tâche n°" + (i + 1), miss = [];
+        if (!x || typeof x !== "object") { errs.push(tag + " : entrée invalide."); return; }
+        if (x.id == null) miss.push("id");
+        if (!isStr(x.title)) miss.push("title");
+        if (!isStr(x.prompt)) miss.push("prompt");
+        if (!isInt(x.prepTimeSec, 0)) miss.push("prepTimeSec (nombre ≥ 0)");
+        if (!isInt(x.speakTimeSec, 1)) miss.push("speakTimeSec (nombre > 0)");
+        if (miss.length) errs.push(tag + " incomplète : " + miss.join(", ") + ".");
+      });
+    }
+    return { errs: errs, warns: warns };
+  }
+
+  function allIds(except) {
+    return DB.concat(PENDING).map(function (t) { return t && t.testId; }).filter(function (id) { return id && id !== except; });
+  }
+
+  function renderDbList() {
+    var rows = DB.map(function (t) { return { t: t, src: "db" }; }).concat(PENDING.map(function (t) { return { t: t, src: "new" }; }));
+    if (!rows.length) { $("#dbList").innerHTML = '<div class="notice warn">Aucun test chargé. ' + esc(dbError || "") + '</div>'; renderPending(); return; }
+    var idsAll = rows.map(function (r) { return r.t.testId; });
+    $("#dbList").innerHTML = '<table><thead><tr><th>testId</th><th>Titre</th><th>Date</th><th class="c">CO</th><th class="c">CE</th><th class="c">EE</th><th class="c">EO</th><th class="c">Statut</th></tr></thead><tbody>' +
+      rows.map(function (r, idx) {
+        var others = idsAll.filter(function (_, k) { return k !== idx; });
+        var v = validateTest(r.t, others);
+        var len = function (a) { return Array.isArray(a) ? a.length : 0; };
+        return '<tr><td><b>' + esc(r.t.testId) + '</b></td><td>' + esc(r.t.title) + '</td><td>' + esc(r.t.date) + '</td>' +
+          '<td class="c">' + len(r.t.co) + '</td><td class="c">' + len(r.t.ce) + '</td><td class="c">' + len(r.t.ee) + '</td><td class="c">' + len(r.t.eo) + '</td>' +
+          '<td class="c">' + (r.src === "new" ? '<span class="badge new">Nouveau (non publié)</span> ' : '') +
+          (v.errs.length ? '<span class="badge ko" title="' + esc(v.errs.slice(0, 5).join(" | ")) + '">' + v.errs.length + ' erreur(s)</span>' : '<span class="badge ok">Valide</span>') + '</td></tr>';
+      }).join("") + '</tbody></table>';
+    renderPending();
+  }
+  function renderPending() {
+    var box = $("#pendingList");
+    if (!PENDING.length) { box.innerHTML = '<p class="muted">Aucun nouveau test ajouté pour l\'instant. Le fichier téléchargé contiendra les ' + DB.length + ' test(s) existant(s).</p>'; return; }
+    box.innerHTML = '<div class="notice ok">Le nouveau fichier contiendra <b>' + (DB.length + PENDING.length) + ' test(s)</b> : ' + DB.length + ' existant(s) + ' + PENDING.length + ' nouveau(x).</div>' +
+      PENDING.map(function (t, i) { return '<div class="row" style="margin:6px 0"><span class="badge new">' + esc(t.testId) + '</span> ' + esc(t.title) + '<span class="spacer"></span><button class="btn btn-outline" data-rm="' + i + '">Retirer</button></div>'; }).join("");
+    $all("[data-rm]", box).forEach(function (b) {
+      b.addEventListener("click", function () { PENDING.splice(parseInt(b.getAttribute("data-rm"), 10), 1); renderDbList(); });
+    });
+  }
+
+  function emptyTemplate() {
+    var lv = function (i) { return i <= 4 ? "A1" : i <= 10 ? "A2" : i <= 19 ? "B1" : i <= 29 ? "B2" : i <= 35 ? "C1" : "C2"; };
+    var opts = function () { return { A: "", B: "", C: "", D: "" }; };
+    var co = [], ce = [];
+    for (var i = 1; i <= 39; i++) {
+      co.push({ id: i, level: lv(i), audioText: "", question: "", options: opts(), correctAnswer: "" });
+      ce.push({ id: i, level: lv(i), text: "", question: "", options: opts(), correctAnswer: "" });
+    }
+    return {
+      testId: $("#nId").value.trim() || "TCF_02",
+      title: $("#nTitle").value.trim() || ("TCF Canada " + parseInt(($("#nId").value.trim() || "TCF_05").replace(/\D/g, "") || "5", 10)),
+      date: $("#nDate").value || new Date().toISOString().slice(0, 10),
+      co: co, ce: ce,
+      ee: [
+        { id: 1, title: "Tâche 1 — Message", prompt: "", minWords: 60, maxWords: 120 },
+        { id: 2, title: "Tâche 2 — Article", prompt: "", minWords: 120, maxWords: 150 },
+        { id: 3, title: "Tâche 3 — Comparaison de deux documents", prompt: "", minWords: 120, maxWords: 180, documents: [{ title: "Document 1", text: "" }, { title: "Document 2", text: "" }] }
+      ],
+      eo: [
+        { id: 1, title: "Tâche 1 — Entretien dirigé", prompt: "", prepTimeSec: 0, speakTimeSec: 120 },
+        { id: 2, title: "Tâche 2 — Exercice en interaction", prompt: "", prepTimeSec: 120, speakTimeSec: 210 },
+        { id: 3, title: "Tâche 3 — Expression d'un point de vue", prompt: "", prepTimeSec: 0, speakTimeSec: 270 }
+      ]
+    };
+  }
+  function nextFreeId() {
+    var ids = allIds(), n = 2;
+    while (ids.indexOf("TCF_" + (n < 10 ? "0" : "") + n) >= 0) n++;
+    return "TCF_" + (n < 10 ? "0" : "") + n;
+  }
+  $("#nId").value = nextFreeId();
+  $("#nDate").value = new Date().toISOString().slice(0, 10);
+
+  function setJson(obj) { $("#jsonArea").value = JSON.stringify(obj, null, 2); lastValidated = null; $("#addBtn").disabled = true; $("#valReport").innerHTML = ""; }
+  $("#tplEmpty").addEventListener("click", function () { setJson(emptyTemplate()); toast("Modèle vide généré : complétez les champs vides puis validez."); });
+  $("#tplCopy").addEventListener("click", function () {
+    var src = findTest("TCF_01") || DB[0];
+    if (!src) { toast("Aucun test source disponible."); return; }
+    var c = JSON.parse(JSON.stringify(src));
+    c.testId = $("#nId").value.trim() || nextFreeId();
+    c.title = $("#nTitle").value.trim() || (src.title + " (copie)");
+    c.date = $("#nDate").value || new Date().toISOString().slice(0, 10);
+    setJson(c);
+    toast("Copie de " + src.testId + " créée : modifiez les contenus avant de valider.");
+  });
+  $("#jsonArea").addEventListener("input", function () { lastValidated = null; $("#addBtn").disabled = true; });
+  $("#formatBtn").addEventListener("click", function () {
+    try { var p = parseInput($("#jsonArea").value); $("#jsonArea").value = JSON.stringify(p, null, 2); }
+    catch (e) { showReport([{ name: "JSON", errs: [e.message], warns: [] }], false); }
+  });
+
+  function parseInput(text) {
+    var s = String(text || "").trim().replace(/^\uFEFF/, "");
+    if (!s) throw new Error("La zone de texte est vide.");
+    // Accepte aussi un contenu de tests_db.js collé tel quel
+    s = s.replace(/^\/\*[\s\S]*?\*\/\s*/, "").replace(/^window\.TCF_TESTS_DB\s*=\s*/, "").replace(/;\s*$/, "");
+    try { return JSON.parse(s); }
+    catch (e) {
+      var m = /position (\d+)/.exec(e.message), hint = "";
+      if (m) {
+        var pos = parseInt(m[1], 10), before = s.slice(0, pos), line = before.split("\n").length;
+        hint = " (ligne " + line + " : « " + s.slice(Math.max(0, pos - 25), pos + 25).replace(/\s+/g, " ") + " »)";
+      }
+      throw new Error("JSON invalide" + hint + ". Vérifiez les virgules, guillemets doubles \" et accolades. Détail : " + e.message);
+    }
+  }
+
+  function showReport(results, allOk) {
+    $("#valReport").innerHTML = results.map(function (r) {
+      return '<div class="notice ' + (r.errs.length ? 'error' : 'ok') + '">' +
+        '<b>' + esc(r.name) + ' — ' + (r.errs.length ? r.errs.length + ' erreur(s) bloquante(s)' : '✓ Aucune erreur : prêt à être ajouté') + '</b>' +
+        (r.errs.length ? '<ul class="errlist">' + r.errs.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join("") + '</ul>' : '') +
+        (r.warns.length ? '<ul class="warnlist">' + r.warns.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join("") + '</ul>' : '') +
+        '</div>';
+    }).join("");
+    $("#addBtn").disabled = !allOk;
+  }
+
+  $("#validateBtn").addEventListener("click", function () {
+    lastValidated = null;
+    try {
+      var parsed = parseInput($("#jsonArea").value);
+      var list = Array.isArray(parsed) ? parsed : [parsed];
+      if (!list.length) throw new Error("Le tableau est vide.");
+      var taken = allIds(), batch = [], results = [], allOk = true;
+      list.forEach(function (t, i) {
+        var v = validateTest(t, taken.concat(batch));
+        if (t && t.testId) batch.push(t.testId);
+        if (v.errs.length) allOk = false;
+        results.push({ name: "Test " + (t && t.testId ? "« " + t.testId + " »" : "n°" + (i + 1)), errs: v.errs, warns: v.warns });
+      });
+      if (allOk) lastValidated = list;
+      showReport(results, allOk);
+    } catch (e) {
+      showReport([{ name: "Lecture du JSON", errs: [e.message], warns: [] }], false);
+    }
+  });
+
+  $("#addBtn").addEventListener("click", function () {
+    try {
+      if (!lastValidated) { toast("Validez d'abord le test."); return; }
+      var parsed = parseInput($("#jsonArea").value);
+      var list = Array.isArray(parsed) ? parsed : [parsed];
+      // revalidation de sécurité
+      var taken = allIds();
+      for (var i = 0; i < list.length; i++) {
+        var v = validateTest(list[i], taken);
+        if (v.errs.length) { toast("Le JSON a changé : relancez la validation."); $("#addBtn").disabled = true; return; }
+        taken.push(list[i].testId);
+      }
+      list.forEach(function (t) { PENDING.push(JSON.parse(JSON.stringify(t))); });
+      lastValidated = null; $("#addBtn").disabled = true;
+      $("#jsonArea").value = ""; $("#valReport").innerHTML = '<div class="notice ok">✓ ' + list.length + ' test(s) ajouté(s). Téléchargez maintenant le nouveau tests_db.js.</div>';
+      $("#nId").value = nextFreeId();
+      renderDbList();
+    } catch (e) { toast("Erreur : " + e.message, 4000); }
+  });
+
+  $("#dlDbBtn").addEventListener("click", function () {
+    try {
+      var all = DB.concat(PENDING);
+      if (!all.length) { toast("Aucun test à exporter."); return; }
+      var ids = all.map(function (t) { return t.testId; });
+      var dup = ids.filter(function (id, i) { return ids.indexOf(id) !== i; });
+      if (dup.length) { alert("Export annulé : identifiants en double (" + dup.join(", ") + ")."); return; }
+      var header = "/* =====================================================================\n" +
+        " * " + SCHOOL_NAME + " — Base de données des tests TCF Canada\n" +
+        " * Générée le " + new Date().toLocaleString("fr-FR") + " depuis correcteur.html\n" +
+        " * Tests : " + ids.join(", ") + "\n" +
+        " * Remplacez l'ancien tests_db.js sur Netlify par ce fichier (même nom).\n" +
+        " * ===================================================================== */\n";
+      var content = header + "window.TCF_TESTS_DB = " + JSON.stringify(all, null, 2) + ";\n";
+      // Vérification finale : le fichier généré doit se relire sans erreur
+      var check = JSON.parse(content.replace(/^\/\*[\s\S]*?\*\/\s*/, "").replace(/^window\.TCF_TESTS_DB\s*=\s*/, "").replace(/;\s*$/, ""));
+      if (!Array.isArray(check) || check.length !== all.length) throw new Error("Vérification du fichier généré échouée.");
+      download(content, "tests_db.js", "application/javascript;charset=utf-8");
+      toast("tests_db.js téléchargé (" + all.length + " test(s)).", 3500);
+    } catch (e) { alert("Erreur lors de la génération : " + e.message); }
+  });
+
+  renderDbList();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "nextgen-tcf-canada",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NextGen Languages — Examen blanc TCF Canada (Netlify)",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

@@ -1,0 +1,101 @@
+NEXTGEN LANGUAGES — EXAMEN BLANC TCF CANADA
+Mise en ligne : copies envoyées et corrigées automatiquement
+=============================================================
+
+COMMENT ÇA MARCHE
+  1. Le candidat passe l'examen sur index.html.
+  2. À la fin, sa copie est envoyée AUTOMATIQUEMENT au serveur de l'école
+     (il ne voit aucun score, seulement « Votre copie a bien été transmise »).
+  3. Le serveur corrige immédiatement la CO et la CE, puis l'IA corrige l'EE et l'EO
+     en arrière-plan (1 à 3 minutes).
+  4. Dans correcteur.html > « Copies reçues », vous voyez le résultat final de chaque
+     candidat (CO, CE, EE, EO, NCLC global). Cliquez « Ouvrir » pour le détail, ajustez
+     si besoin, puis « Valider le résultat final » et imprimez le bulletin.
+
+CONTENU DU DOSSIER (ne rien renommer, ne rien déplacer)
+  site/index.html                     portail candidat
+  site/correcteur.html                portail enseignant
+  site/tests_db.js                    base des tests (TCF_01, TCF_02, TCF_03)
+  netlify/functions/                  fonctions serveur (envoi, stockage, correction IA)
+  netlify/lib/tcf.mjs                 barème et correction partagés
+  netlify.toml, package.json          configuration Netlify
+
+IMPORTANT : le glisser-déposer sur Netlify ne publie PAS les fonctions serveur.
+Sans elles, ni l'envoi automatique ni la correction IA ne fonctionnent.
+Utilisez la méthode A (GitHub) ou B (Netlify CLI).
+
+
+ÉTAPE 1 — Obtenir une clé API Claude
+  1. Créez un compte sur https://console.anthropic.com
+  2. Ajoutez un moyen de paiement (Billing). La correction est facturée à l'usage.
+  3. Menu « API Keys » > « Create Key ». Copiez la clé (elle commence par sk-ant-).
+     Ne la mettez JAMAIS dans les fichiers du site.
+
+
+ÉTAPE 2 — Publier le site (choisissez A ou B)
+
+  A) Avec GitHub (recommandé)
+     1. Créez un dépôt sur https://github.com et envoyez-y TOUT le contenu de ce dossier
+        (« Add file » > « Upload files » : les dossiers site et netlify, netlify.toml, package.json).
+     2. Sur Netlify : « Add new site » > « Import an existing project » > GitHub > votre dépôt.
+     3. Laissez les réglages proposés (ils viennent de netlify.toml) et cliquez « Deploy ».
+     Chaque modification envoyée sur GitHub met ensuite le site à jour automatiquement.
+
+  B) Avec Netlify CLI (sans GitHub)
+     1. Installez Node.js 20 ou plus récent (https://nodejs.org).
+     2. Ouvrez un terminal dans ce dossier et tapez, dans l'ordre :
+          npm install
+          npx netlify-cli login
+          npx netlify-cli deploy --build --prod
+
+
+ÉTAPE 3 — Ajouter les variables d'environnement
+  Netlify > votre site > « Site configuration » > « Environment variables » > « Add a variable » :
+     ANTHROPIC_API_KEY   = votre clé sk-ant-...
+     TEACHER_PIN         = 2026   (le MÊME code que TEACHER_PIN dans site/correcteur.html)
+     ANTHROPIC_MODEL     = (facultatif, par défaut claude-sonnet-5-5)
+  Puis relancez un déploiement : « Deploys » > « Trigger deploy » > « Deploy site ».
+
+
+ÉTAPE 4 — Vérifier
+  - Netlify > « Functions » : vous devez voir soumettre, resultats, corriger-ia
+    et correction-ia-background.
+  - Passez un examen test sur https://VOTRE-SITE.netlify.app (vous pouvez répondre vite).
+  - Ouvrez https://VOTRE-SITE.netlify.app/correcteur.html : la copie apparaît dans
+    « Copies reçues ». Après 1 à 3 minutes, cliquez « Actualiser » : statut « Corrigée ».
+
+
+AJOUTER UN TEST PLUS TARD
+  Onglet « Gestion des Tests » du correcteur > télécharger le nouveau tests_db.js >
+  remplacez site/tests_db.js puis redéployez (GitHub ou CLI).
+
+
+STATUTS DANS « COPIES REÇUES »
+  IA en attente / IA en cours   la correction IA tourne : actualisez dans 1 à 2 minutes
+  Corrigée                       résultat final complet, à vérifier puis valider
+  EO à noter                     pas de transcription orale (navigateur autre que Chrome/Edge) :
+                                 notez l'EO vous-même à partir des enregistrements
+  Erreur IA / IA bloquée         ouvrez la copie : le portail relance la correction ;
+                                 sinon notez EE/EO à la main
+  Validée ✓                      résultat final validé par l'enseignant
+
+
+SI VOUS CHANGEZ LE CODE PIN
+  Modifiez-le aux DEUX endroits : TEACHER_PIN dans site/correcteur.html ET la variable
+  TEACHER_PIN sur Netlify, puis redéployez. Les copies et résultats ne sont accessibles
+  qu'avec ce code : le serveur le vérifie à chaque demande.
+
+
+MESSAGES D'ERREUR FRÉQUENTS
+  « introuvable (404) »                       site publié par glisser-déposer → méthode A ou B
+  « ANTHROPIC_API_KEY n'est pas configurée »  variable manquante → étape 3 puis redéployer
+  « Code PIN refusé par le serveur »          PIN différent entre correcteur.html et Netlify
+  « L'API Claude a répondu 401 »              clé API invalide ou supprimée
+  « L'API Claude a répondu 400 … credit »     crédit épuisé sur console.anthropic.com
+  Le candidat voit « L'envoi automatique a échoué » : il clique « Réessayer l'envoi »,
+  sinon il télécharge sa copie et l'envoie par email (dépôt manuel dans le correcteur).
+
+
+DONNÉES PERSONNELLES
+  Les copies (nom, email, téléphone, textes) sont stockées dans Netlify Blobs, sur votre
+  compte Netlify. Supprimez les copies dont vous n'avez plus besoin (bouton 🗑).

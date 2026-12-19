@@ -1,0 +1,36 @@
+# NextGen Languages — configuration Netlify
+# Pages du site : dossier "site"  ·  Fonctions serveur : dossier "netlify/functions"
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+  command = "echo 'Aucune compilation nécessaire'"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Toujours servir la dernière version de la base de tests et des pages (évite l'ancien cache)
+[[headers]]
+  for = "/tests_db.js"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+# Adresses courtes : /enseignant → espace enseignant, /examen → portail candidat
+[[redirects]]
+  from = "/enseignant"
+  to = "/correcteur.html"
+  status = 200
+
+[[redirects]]
+  from = "/examen"
+  to = "/index.html"
+  status = 200
