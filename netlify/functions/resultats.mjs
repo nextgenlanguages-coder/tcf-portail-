@@ -11,6 +11,22 @@ import { json, env, clean, originOf, checkPin, copiesStore, saveRecord } from ".
 
 export const config = { path: "/api/resultats" };
 
+// Grille manuelle EE : { "0": { crit: { realisationTache: 4, ... }, note: 14 }, ... }
+function sanitizeGrid(g) {
+  const out = {};
+  if (!g || typeof g !== "object") return out;
+  for (const k of Object.keys(g).slice(0, 5)) {
+    const t = g[k] || {}, crit = {};
+    for (const c of ["realisationTache", "coherence", "lexique", "grammaire"]) {
+      const v = Number(t.crit && t.crit[c]);
+      if (isFinite(v) && v >= 0 && v <= 5) crit[c] = Math.round(v * 2) / 2;
+    }
+    const n = Number(t.note);
+    out[String(k).replace(/\D/g, "").slice(0, 2) || "0"] = { crit, note: isFinite(n) && n >= 0 && n <= 20 ? Math.round(n) : null };
+  }
+  return out;
+}
+
 function noteOrNull(v) {
   if (v === "" || v == null) return null;
   const n = Number(v);
@@ -72,7 +88,8 @@ export default async (req) => {
       if (body.teacher) {
         rec.teacher = {
           comment: clean(body.teacher.comment, 4000), examiner: clean(body.teacher.examiner, 120),
-          corrDate: clean(body.teacher.corrDate, 20), validated: !!body.teacher.validated
+          corrDate: clean(body.teacher.corrDate, 20), validated: !!body.teacher.validated,
+          eeGrid: sanitizeGrid(body.teacher.eeGrid)
         };
       }
       if (body.ai && typeof body.ai === "object") {

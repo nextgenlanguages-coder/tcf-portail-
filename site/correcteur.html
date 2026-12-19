@@ -97,6 +97,16 @@
   .ai-err .ok{color:var(--green);font-weight:600}
   .ai-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#eaf1fb;color:#173a6a;font-size:11.5px;font-weight:700}
   ul.tight{margin:4px 0;padding-left:18px} ul.tight li{margin:2px 0}
+  /* Grille de notation manuelle EE */
+  .grid-ee{margin-top:10px;border:1px solid #CFE7E2;background:rgba(230,246,243,.6);border-radius:14px;padding:12px 14px}
+  .grid-ee .gh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .grid-ee .gh b{color:var(--green)}
+  .grid-ee .tot{margin-left:auto;font-weight:800;font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
+  .grid-ee .crit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid-ee label{font-size:12.5px;font-weight:600;color:var(--navy);display:block;margin-bottom:4px}
+  .grid-ee select{min-height:40px;padding:6px 8px}
+  .grid-ee .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:860px){ .grid-ee .crit{grid-template-columns:1fr 1fr} }
   /* Boîte de réception */
   .st-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
   .st-wait{background:#eef3fb;color:var(--navy)} .st-run{background:var(--amber-bg);color:var(--amber)}
@@ -236,7 +246,7 @@
         <input id="inboxSearch" class="input" placeholder="Rechercher un candidat ou un test" style="max-width:260px">
         <button class="btn btn-outline" id="inboxRefresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg> Actualiser</button>
       </div>
-      <p class="muted small" style="margin:6px 0 0">Les copies arrivent ici automatiquement dès qu'un candidat termine son examen. La CO et la CE sont corrigées immédiatement, l'EE et l'EO par l'IA en quelques minutes.</p>
+      <p class="muted small" style="margin:6px 0 0">Les copies arrivent ici automatiquement dès qu'un candidat termine son examen. La CO et la CE sont corrigées immédiatement ; l'EE se note avec la grille et l'EO avec la note sur 20.</p>
       <div id="inboxMsg"></div>
       <div id="inboxList" style="margin-top:10px;overflow-x:auto"></div>
     </div>
@@ -319,6 +329,7 @@
   var SCHOOL_EMAIL = "nextgenlanguages@gmail.com";
   var AI_ENDPOINT = "/api/corriger-ia";              // Fonction Netlify (correction par l'IA)
   var RESULTS_ENDPOINT = "/api/resultats";           // Copies reçues automatiquement
+  var USE_AI = false;                                // false = correction EE/EO 100 % manuelle (grille) ; true = active les boutons IA
   /* ================================================================= */
 
   // Barème TCF Canada : points par niveau de question (total 699 avec la répartition 4/6/9/10/6/4)
@@ -554,7 +565,8 @@
       return '<div style="margin-top:14px"><div class="row"><h3 style="margin:0">' + esc(task.title) + '</h3><span class="spacer"></span>' +
         '<span class="wc ' + (inRange ? 'ok' : 'bad') + '">' + n + ' mots (attendu ' + task.minWords + '–' + task.maxWords + ')</span></div>' +
         '<p class="small muted" style="margin:4px 0 8px">' + esc(task.prompt) + '</p>' +
-        '<div class="eebox">' + (text ? esc(text) : '<span class="na-t">(aucun texte rédigé)</span>') + '</div></div>';
+        '<div class="eebox">' + (text ? esc(text) : '<span class="na-t">(aucun texte rédigé)</span>') + '</div>' +
+        gridHTML(k) + '</div>';
     }).join("");
     var eoHTML = '<table><thead><tr><th>Tâche</th><th class="c">Réalisée</th><th class="c">Enregistrement</th><th class="c">Transcription</th></tr></thead><tbody>' +
       (t.eo || []).map(function (task, k) {
@@ -583,10 +595,12 @@
       '<div class="card"><h2>Compréhension Écrite — ' + ce.correct + ' / ' + ce.total + '</h2><div>' + levelBreakdown(ce) + '</div>' +
         '<details><summary>Détail question par question</summary>' + detailTable(ce, "ce") + '</details></div>' +
 
-      '<div class="card"><h2>Expression Écrite</h2>' + eeHTML + '</div>' +
+      '<div class="card"><h2>Expression Écrite</h2>' +
+        '<p class="small muted" style="margin:0">Notez chaque tâche avec la grille (4 critères sur 5 points). La note EE sur 20 est la moyenne des 3 tâches et se remplit automatiquement dans « Évaluation de l\'enseignant ».</p>' +
+        eeHTML + '</div>' +
       '<div class="card"><h2>Expression Orale</h2>' + eoHTML + '</div>' +
 
-      '<div class="card ai-card"><div class="row"><h2 style="margin:0;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg> Correction par l\'IA</h2><span class="spacer"></span>' +
+      '<div class="card ai-card' + (USE_AI ? '' : ' hidden') + '"><div class="row"><h2 style="margin:0;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg> Correction par l\'IA</h2><span class="spacer"></span>' +
         '<button class="btn btn-primary" id="aiAll">Corriger tout par l\'IA (EE + EO)</button>' +
         '<button class="btn btn-outline" id="aiEE">EE seulement</button><button class="btn btn-outline" id="aiEO">EO seulement</button></div>' +
         '<p class="small muted" style="margin:8px 0 0">L\'IA note chaque tâche selon 4 critères du TCF Canada (réalisation, cohérence, lexique, grammaire — 5 points chacun), relève les erreurs et propose une note /20. ' +
@@ -613,6 +627,8 @@
         '<div id="bulletin"></div></div>';
 
     CUR.ai = { ee: {}, eo: {} };
+    CUR.eeGrid = {};
+    bindGrid();
     if (CUR.server) hydrateFromServer();
     $("#aiAll").addEventListener("click", function () { runAI(["ee", "eo"]); });
     $("#aiEE").addEventListener("click", function () { runAI(["ee"]); });
@@ -707,7 +723,7 @@
         '<div class="b-sec">Compréhension Orale — détail (réponse / corrigé)</div>' + grid(CUR.co) +
         '<div class="b-sec">Compréhension Écrite — détail (réponse / corrigé)</div>' + grid(CUR.ce) +
         '<div class="b-sec">Expression Écrite — longueur des productions</div><div>' + esc(eeWords) + '</div>' +
-        aiBulletinLine() +
+        gridBulletinLine() + (USE_AI ? aiBulletinLine() : '') +
         '<div class="b-sec">Appréciation de l\'enseignant</div><div class="b-comment">' + (esc($("#comment").value) || '<span style="color:#999">—</span>') + '</div>' +
         '<div class="b-sign"><div>Correcteur : ' + esc($("#examiner").value || "") + '</div><div>Signature et cachet de l\'établissement</div></div>' +
         '<div class="b-foot">Ce bulletin est délivré par ' + esc(SCHOOL_NAME) + ' dans le cadre d\'un examen blanc d\'entraînement. Les scores /699 et NCLC sont des estimations : ce document ne remplace pas l\'attestation officielle du TCF Canada délivrée par France Éducation International.</div>';
@@ -920,6 +936,57 @@
     };
     $("#aiOut").innerHTML = block("ee", "Expression Écrite") + block("eo", "Expression Orale (sur transcription)");
   }
+  /* ================== GRILLE MANUELLE EE ================== */
+  var GRID_CRIT = [["realisationTache", "Réalisation de la tâche"], ["coherence", "Cohérence et organisation"], ["lexique", "Lexique"], ["grammaire", "Grammaire"]];
+  function gridHTML(k) {
+    var opts = '<option value="">—</option>';
+    for (var v = 0; v <= 5; v += 0.5) opts += '<option value="' + v + '">' + String(v).replace(".", ",") + ' / 5</option>';
+    return '<div class="grid-ee" data-task="' + k + '"><div class="gh"><b>Grille de notation</b><span class="small muted">0 = absent · 2,5 = moyen · 5 = excellent</span>' +
+      '<span class="tot" id="gtot' + k + '">— / 20</span></div><div class="crit">' +
+      GRID_CRIT.map(function (c) {
+        return '<div><label for="g' + k + '_' + c[0] + '">' + c[1] + '</label><select id="g' + k + '_' + c[0] + '" data-k="' + k + '" data-c="' + c[0] + '">' + opts + '</select></div>';
+      }).join("") + '</div></div>';
+  }
+  function bindGrid() {
+    $all(".grid-ee select").forEach(function (sel) { sel.addEventListener("change", computeGrid); });
+  }
+  function computeGrid() {
+    if (!CUR) return;
+    var tasks = (CUR.test.ee || []).length, sum = 0, done = 0;
+    CUR.eeGrid = {};
+    for (var k = 0; k < tasks; k++) {
+      var crit = {}, total = 0, complete = true;
+      GRID_CRIT.forEach(function (c) {
+        var el = $("#g" + k + "_" + c[0]); var v = el ? el.value : "";
+        if (v === "") complete = false; else { crit[c[0]] = Number(v); total += Number(v); }
+      });
+      var note = complete ? Math.round(total) : null;
+      CUR.eeGrid[k] = { crit: crit, note: note };
+      var tot = $("#gtot" + k);
+      if (tot) { var inf = note != null ? expInfo(note) : null; tot.textContent = note != null ? note + " / 20 · " + inf.cefr : (Object.keys(crit).length ? "en cours…" : "— / 20"); }
+      if (note != null) { sum += note; done++; }
+    }
+    if (tasks && done === tasks) {
+      $("#noteEE").value = String(Math.round(sum / tasks));
+      $("#tagEE").innerHTML = '<span class="ai-tag" style="background:#E6F6F3;color:#0F766E">calculée par la grille</span>';
+    }
+    updateSummary();
+  }
+  function restoreGrid(grid) {
+    if (!grid || typeof grid !== "object") return;
+    Object.keys(grid).forEach(function (k) {
+      var g = grid[k] || {}, crit = g.crit || {};
+      GRID_CRIT.forEach(function (c) { var el = $("#g" + k + "_" + c[0]); if (el && crit[c[0]] != null) el.value = String(crit[c[0]]); });
+    });
+    computeGrid();
+  }
+  function gridBulletinLine() {
+    if (!CUR || !CUR.eeGrid) return "";
+    var tasks = (CUR.test.ee || []).length, parts = [];
+    for (var k = 0; k < tasks; k++) { var g = CUR.eeGrid[k]; if (!g || g.note == null) return ""; parts.push("T" + (k + 1) + " " + g.note + "/20"); }
+    return '<div class="b-sec">Expression écrite — grille de l\'enseignant</div><div>' + esc(parts.join(" · ")) + ' (réalisation, cohérence, lexique, grammaire)</div>';
+  }
+
   function aiBulletinLine() {
     if (!CUR || !CUR.ai) return "";
     var line = function (kind, label) {
@@ -935,7 +1002,7 @@
   /* ================== COPIES REÇUES (serveur) ================== */
   var INBOX = [];
   var inboxTimer = null;
-  var AI_LABEL = { en_attente: ["IA en attente", "st-wait"], en_cours: ["IA en cours…", "st-run"], termine: ["Corrigée", "st-ok"], erreur: ["Erreur IA", "st-err"], non_configuree: ["IA non configurée", "st-err"] };
+  var AI_LABEL = { en_attente: ["IA en attente", "st-wait"], en_cours: ["IA en cours…", "st-run"], termine: ["Corrigée", "st-ok"], erreur: ["Erreur IA", "st-err"], non_configuree: ["À corriger", "st-wait"] };
 
   function api(method, query, body) {
     if (location.protocol === "file:") return Promise.reject(new Error("Les copies reçues ne sont visibles que sur le site publié sur Netlify."));
@@ -970,7 +1037,7 @@
     if (!silent) msgBox.innerHTML = '<div class="small muted" style="margin-top:8px"><span class="spin"></span> Chargement des copies…</div>';
     api("GET", "").then(function (j) {
       INBOX = (j && j.items) || [];
-      msgBox.innerHTML = (j && !j.aiConfigured) ? '<div class="notice warn">La clé ANTHROPIC_API_KEY n\'est pas configurée : l\'EE et l\'EO ne seront pas corrigées automatiquement (notez-les à la main).</div>' : '';
+      msgBox.innerHTML = (USE_AI && j && !j.aiConfigured) ? '<div class="notice warn">La clé ANTHROPIC_API_KEY n\'est pas configurée : l\'EE et l\'EO ne seront pas corrigées automatiquement (notez-les à la main).</div>' : '';
       renderInbox();
       clearTimeout(inboxTimer);
       if (INBOX.some(function (it) { return (it.aiStatus === "en_attente" || it.aiStatus === "en_cours") && !isStale(it); })) {
@@ -991,7 +1058,8 @@
       items.map(function (it) {
         var f = it.final || {};
         var lab = it.validated ? ["Validée ✓", "st-val"] : (AI_LABEL[it.aiStatus] || [it.aiStatus || "—", "st-wait"]);
-        if (!it.validated && isStale(it)) lab = ["IA bloquée", "st-err"];
+        if (!it.validated && isStale(it)) lab = USE_AI ? ["IA bloquée", "st-err"] : ["À corriger", "st-wait"];
+        if (!USE_AI && !it.validated) lab = (it.final && it.final.complete) ? ["Notée", "st-ok"] : ["À corriger", "st-wait"];
         if (!it.validated && it.aiStatus === "termine" && !(it.final && it.final.eo)) lab = ["EO à noter", "st-run"];
         var d = new Date(it.receivedAt);
         return '<tr class="row-link" data-id="' + esc(it.id) + '"><td>' + (isNaN(d) ? "—" : d.toLocaleDateString("fr-FR") + " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) + '</td>' +
@@ -1024,7 +1092,7 @@
       loadCopyObject(rec.copy, "copie reçue de " + (rec.candidate && rec.candidate.name ? rec.candidate.name : "candidat"));
       // Secours : si la correction IA en arrière-plan n'a pas abouti, on la lance depuis le portail
       var it = { aiStatus: rec.ai && rec.ai.status, aiStartedAt: rec.ai && rec.ai.startedAt, receivedAt: rec.receivedAt };
-      if (CUR && CUR.server && !(rec.teacher && rec.teacher.validated) && (it.aiStatus === "erreur" || isStale(it))) {
+      if (USE_AI && CUR && CUR.server && !(rec.teacher && rec.teacher.validated) && (it.aiStatus === "erreur" || isStale(it))) {
         toast("La correction IA n'a pas abouti sur le serveur : relance depuis le portail…", 3500);
         runAI(["ee", "eo"]);
       }
@@ -1044,6 +1112,7 @@
     if (n.ee != null) { $("#noteEE").value = String(n.ee); if (n.source === "ia") $("#tagEE").innerHTML = '<span class="ai-tag">proposée par l\'IA</span>'; }
     if (n.eo != null) { $("#noteEO").value = String(n.eo); if (n.source === "ia") $("#tagEO").innerHTML = '<span class="ai-tag">proposée par l\'IA</span>'; }
     var tch = rec.teacher || {};
+    if (tch.eeGrid) restoreGrid(tch.eeGrid);
     if (tch.examiner) $("#examiner").value = tch.examiner;
     if (tch.corrDate) $("#corrDate").value = tch.corrDate;
     if (tch.comment) $("#comment").value = tch.comment;
@@ -1058,11 +1127,11 @@
   function saveToServer(opt) {
     opt = opt || {};
     if (!CUR || !CUR.server) return Promise.resolve();
-    var tagged = $("#tagEE").innerHTML || $("#tagEO").innerHTML;
+    var tagged = (USE_AI && ($("#tagEE").innerHTML.indexOf("IA") >= 0 || $("#tagEO").innerHTML.indexOf("IA") >= 0));
     var body = {
       notes: { ee: $("#noteEE").value, eo: $("#noteEO").value, source: tagged ? "ia" : "enseignant" },
       teacher: { comment: $("#comment").value, examiner: $("#examiner").value, corrDate: $("#corrDate").value,
-        validated: opt.validate ? true : !!(CUR.server.teacher && CUR.server.teacher.validated) }
+        validated: opt.validate ? true : !!(CUR.server.teacher && CUR.server.teacher.validated), eeGrid: CUR.eeGrid || {} }
     };
     if (opt.withAI) {
       var errs = [];
